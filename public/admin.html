@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZexaPlay | Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/logo.png" alt="ZexaPlay Logo" class="sidebar-logo">
+            <div>
+                <h2>Zexa<span>Play</span></h2>
+                <p class="admin-label">ADMIN PANEL</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#" class="active" data-page="dashboard">
+                <span class="nav-label"><i class="fa-solid fa-gauge-high"></i>Dashboard</span>
+            </a>
+            <a href="#" data-page="games">
+                <span class="nav-label"><i class="fa-solid fa-gamepad"></i>Kelola Game</span>
+            </a>
+            <a href="#" data-page="users">
+                <span class="nav-label"><i class="fa-solid fa-users"></i>Pengguna</span>
+            </a>
+            <a href="#" data-page="rentals">
+                <span class="nav-label"><i class="fa-solid fa-clock-rotate-left"></i>Penyewaan</span>
+                <span class="sidebar-badge" id="rentalNotificationBadge" style="display:none;">0</span>
+            </a>
+            <a href="#" data-page="payments">
+                <span class="nav-label"><i class="fa-solid fa-wallet"></i>Pembayaran</span>
+                <span class="sidebar-badge" id="paymentNotificationBadge" style="display:none;">0</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="/" class="sidebar-catalog-link">
+                <i class="fa-solid fa-store"></i>
+                <span>Lihat Katalog</span>
+            </a>
+            <button id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Keluar</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- DASHBOARD -->
+        <section id="dashboardSection" class="page-section">
+
+            <header>
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Selamat datang di panel administrator ZexaPlay.</p>
+                </div>
+                <span><i class="fa-solid fa-shield-halved"></i> Administrator</span>
+            </header>
+
+            <!-- STATISTIK -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p>Total Game</p>
+                        <h2 id="totalGames">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p>Total Pengguna</p>
+                        <h2 id="totalUsers">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p>Total Penyewaan</p>
+                        <h2 id="totalRentals">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p>Pendapatan</p>
+                        <h2 id="totalRevenue">Rp 0</h2>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- GRAFIK DASHBOARD -->
+            <section class="dashboard-charts">
+
+                <div class="content-card chart-card">
+                    <h2>
+                        <i class="fa-solid fa-chart-line"></i>
+                        Aktivitas Penyewaan
+                    </h2>
+                    <div class="chart-container">
+                        <canvas id="rentalChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="content-card chart-card">
+                    <h2>
+                        <i class="fa-solid fa-chart-pie"></i>
+                        Status Pembayaran
+                    </h2>
+                    <div class="chart-container">
+                        <canvas id="paymentChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="content-card chart-card">
+                    <h2>
+                        <i class="fa-solid fa-money-bill-trend-up"></i>
+                        Pendapatan Bulanan
+                    </h2>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- GAME TERPOPULER -->
+            <section class="content-card popular-games-card">
+                <h2>
+                    <i class="fa-solid fa-trophy"></i>
+                    Game Terpopuler
+                </h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Peringkat</th>
+                                <th>Nama Game</th>
+                                <th>Total Penyewaan</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="popularGamesTable">
+                            <tr>
+                                <td colspan="3">Memuat data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+           <!-- NOTIFIKASI -->
+<section class="content-card notification-card">
+
+    <div class="notification-header">
+        <h2>
+            <i class="fa-solid fa-bell"></i>
+            Notifikasi Aktivitas Terbaru
+        </h2>
+
+        <button type="button" id="markAllNotificationsRead">
+            <i class="fa-solid fa-check-double"></i>
+            Tandai Semua Dibaca
+        </button>
+    </div>
+
+    <div id="adminNotifications" class="notification-list">
+        <div class="notification-empty">
+            Memuat notifikasi...
+        </div>
+    </div>
+
+</section>
+
+
+<!-- NOTIFIKASI PEMBAYARAN -->
+<section class="content-card payment-notification-card">
+
+    <div class="notification-header">
+        <h2>
+            <i class="fa-solid fa-wallet"></i>
+            Notifikasi Pembayaran
+        </h2>
+
+        <button type="button" id="markAllPaymentNotificationsRead">
+            <i class="fa-solid fa-check-double"></i>
+            Tandai Semua Dibaca
+        </button>
+    </div>
+
+    <div id="paymentNotificationList" class="notification-list">
+        <div class="notification-empty">
+            <i class="fa-solid fa-inbox"></i>
+            <p>Memuat notifikasi pembayaran...</p>
+        </div>
+    </div>
+
+</section>
+
+
+            <!-- AKTIVITAS PENYEWAAN TERBARU -->
+            <section class="content-card recent-activity-card">
+                <h2>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Aktivitas Penyewaan Terbaru
+                </h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Pengguna</th>
+                                <th>Game</th>
+                                <th>Waktu Penyewaan</th>
+                                <th>Total Harga</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentRentalsTable">
+                            <tr>
+                                <td colspan="6">Memuat aktivitas terbaru...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SAMBUTAN -->
+            <section class="content-card">
+                <h2>Selamat datang, Admin!</h2>
+                <p>
+                    Kelola game, pengguna, penyewaan, dan pembayaran
+                    melalui dashboard ZexaPlay.
+                </p>
+            </section>
+
+        </section>
+
+        <!-- KELOLA GAME -->
+        <section id="gamesSection" class="page-section" hidden>
+
+            <header>
+                <div>
+                    <h1>Kelola Game</h1>
+                    <p>Kelola katalog game ZexaPlay.</p>
+                </div>
+
+                <button id="addGameBtn">+ Tambah Game</button>
+            </header>
+
+            
+<!-- FORM GAME -->
+<div id="gameFormContainer" class="content-card" hidden>
+
+    <h2 id="gameFormTitle">Tambah Game Baru</h2>
+
+    <form id="gameForm">
+
+        <div class="form-group">
+            <label for="gameTitle">Nama Game</label>
+            <input
+                type="text"
+                id="gameTitle"
+                placeholder="Masukkan nama game"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="gameGenre">Genre</label>
+            <input
+                type="text"
+                id="gameGenre"
+                placeholder="Contoh: Action, RPG, Sport"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="gameDescription">Deskripsi</label>
+            <textarea
+                id="gameDescription"
+                rows="4"
+                placeholder="Masukkan deskripsi game..."
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="gameCover">Cover Game</label>
+
+            <input
+                type="file"
+                id="gameCover"
+                accept="image/png, image/jpeg, image/webp"
+            >
+
+            <small>Format JPG, PNG, WEBP. Maksimal 5 MB.</small>
+
+            <div
+                class="cover-preview-container"
+                id="coverPreviewContainer"
+            >
+                <img
+                    src=""
+                    id="gameCoverPreview"
+                    alt="Preview Cover Game"
+                >
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="gamePrice">Harga per Jam (Rp)</label>
+            <input
+                type="number"
+                id="gamePrice"
+                min="1"
+                placeholder="Contoh: 50000"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="gameDiscount">Diskon (%)</label>
+            <input
+                type="number"
+                id="gameDiscount"
+                min="0"
+                max="90"
+                step="1"
+                value="0"
+                placeholder="0 - 90"
+            >
+            <small>Isi 0 jika tidak ada diskon promo.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="gameSlots">Jumlah Slot</label>
+            <input
+                type="number"
+                id="gameSlots"
+                min="1"
+                value="1"
+                required
+            >
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Simpan Game
+            </button>
+
+            <button type="button" id="cancelGameBtn">
+                Batal
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+            <!-- TABEL GAME -->
+            <section class="content-card">
+                <h2>Daftar Game</h2>
+
+                <div class="search-container">
+                    <input
+                        type="text"
+                        id="gameSearch"
+                        placeholder="Cari game berdasarkan nama atau genre..."
+                    >
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Game</th>
+                                <th>Genre</th>
+                                <th>Harga/Jam</th>
+                                <th>Diskon</th>
+                                <th>Slot</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="gamesTable">
+                            <tr>
+                                <td colspan="7">Memuat data game...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- KELOLA PENGGUNA -->
+        <section id="usersSection" class="page-section" hidden>
+
+            <header>
+                <div>
+                    <h1>Kelola Pengguna</h1>
+                    <p>Daftar akun yang terdaftar di ZexaPlay.</p>
+                </div>
+            </header>
+
+            <section class="content-card">
+                <h2>Daftar Pengguna</h2>
+
+                <div class="search-container">
+                    <input
+                        type="text"
+                        id="userSearch"
+                        placeholder="Cari pengguna berdasarkan nama atau email..."
+                    >
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Tanggal Daftar</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTable">
+                            <tr>
+                                <td colspan="5">Memuat data pengguna...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </section>
+
+       <!-- KELOLA PENYEWAAN -->
+<section id="rentalsSection" class="page-section" hidden>
+
+    <header>
+        <div>
+            <h1>Kelola Penyewaan</h1>
+            <p>Pantau seluruh transaksi penyewaan game.</p>
+        </div>
+    </header>
+
+    <section class="content-card">
+
+        <div class="section-header">
+            <h2>Daftar Penyewaan</h2>
+
+            <button type="button" class="btn-export" onclick="exportRentalsExcel()">
+                <i class="fa-solid fa-file-excel"></i>
+                Export Excel
+            </button>
+        </div>
+
+        <div class="filter-container">
+            <select id="rentalStatusFilter">
+                <option value="all">Semua Status</option>
+                <option value="active">Berjalan</option>
+                <option value="finished">Selesai</option>
+                <option value="cancelled">Dibatalkan</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Pengguna</th>
+                        <th>Email</th>
+                        <th>Game</th>
+                        <th>Waktu Mulai</th>
+                        <th>Waktu Selesai</th>
+                        <th>Total Harga</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="rentalsTable">
+                    <tr>
+                        <td colspan="9">Memuat data penyewaan...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</section>
+
+
+        <!-- KELOLA PEMBAYARAN -->
+        <section id="paymentsSection" class="page-section" hidden>
+
+            <header>
+                <div>
+                    <h1>Kelola Pembayaran</h1>
+                    <p>Pantau seluruh transaksi pembayaran penyewaan game.</p>
+                </div>
+            </header>
+
+            <section class="content-card">
+                <div class="section-header">
+                    <h2>Daftar Pembayaran</h2>
+
+                    <button type="button" class="btn-export" onclick="exportPaymentsExcel()">
+                        <i class="fa-solid fa-file-excel"></i>
+                        Export Excel
+                    </button>
+                </div>
+
+                <div class="toolbar-row">
+                    <div class="search-container">
+                        <input
+                            type="text"
+                            id="paymentSearch"
+                            placeholder="Cari nama pengguna atau game..."
+                        >
+                    </div>
+
+                    <div class="filter-container">
+                        <select id="paymentStatusFilter">
+                            <option value="all">Semua Pembayaran</option>
+                            <option value="paid">Paid</option>
+                            <option value="refunded">Refunded</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Pembayaran</th>
+                                <th>ID Penyewaan</th>
+                                <th>Nama Pengguna</th>
+                                <th>Game</th>
+                                <th>Metode</th>
+                                <th>Jumlah</th>
+                                <th>Status</th>
+                                <th>Tanggal Pembayaran</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="paymentsTable">
+                            <tr>
+                                <td colspan="8">Memuat data pembayaran...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="/admin.js"></script>
+
+</body>
+</html>

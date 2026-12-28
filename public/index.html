@@ -1,0 +1,2899 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZexaPlay: Sewa Game Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+</head>
+<body>
+
+<div id="promoTicker" class="promo-ticker" role="region" aria-label="Notifikasi promo diskon game" hidden>
+  <div class="promo-ticker-viewport">
+    <div class="promo-ticker-track" id="promoTickerTrack"></div>
+  </div>
+</div>
+
+<header>
+  <a href="/" id="brandLink" class="brand" aria-label="ZexaPlay Beranda">
+    <img src="/logo.png" alt="" class="brand-logo">
+    <span>Zexa<span class="brand-accent">Play</span></span>
+  </a>
+
+  <nav id="headerNav" class="header-nav" aria-label="Menu pintasan pelanggan" hidden>
+    <button type="button" class="header-nav-btn active" data-nav="catalog">
+      <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+      <span>Katalog</span>
+    </button>
+    <button type="button" class="header-nav-btn" data-nav="promo">
+      <i class="fa-solid fa-fire" aria-hidden="true"></i>
+      <span>Promo</span>
+      <span class="nav-pill-badge promo" id="navPromoBadge" hidden>0</span>
+    </button>
+    <button type="button" class="header-nav-btn" data-nav="rentals">
+      <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+      <span>Sewa Saya</span>
+      <span class="nav-pill-badge" id="navActiveRentalsBadge" hidden>0</span>
+    </button>
+    <button type="button" class="header-nav-btn" data-nav="account">
+      <i class="fa-solid fa-user" aria-hidden="true"></i>
+      <span>Akun Pribadi</span>
+    </button>
+  </nav>
+
+  <div class="row header-actions">
+    <a href="/admin.html" id="adminPanelLink" class="admin-link-btn" hidden>
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <span>Panel Admin</span>
+    </a>
+
+    <div class="account-menu-wrapper" id="accountMenuWrapper" hidden>
+      <button type="button" id="accountMenuBtn" class="user-pill user-pill-btn" aria-expanded="false" aria-controls="accountDropdown">
+        <span id="headerUserAvatar" class="user-avatar-mini" aria-hidden="true">U</span>
+        <span id="userName"></span>
+        <i class="fa-solid fa-chevron-down account-chevron" aria-hidden="true"></i>
+      </button>
+
+      <div id="accountDropdown" class="account-dropdown" hidden>
+        <div class="account-dropdown-head">
+          <span id="dropdownUserAvatar" class="user-avatar-md" aria-hidden="true">U</span>
+          <div class="account-dropdown-meta">
+            <strong id="dropdownUserName">-</strong>
+            <small id="dropdownUserEmail">-</small>
+            <span id="dropdownUserRole" class="role-chip">Customer</span>
+          </div>
+        </div>
+
+        <div class="account-dropdown-group">
+          <button type="button" class="account-dropdown-item" data-nav="catalog">
+            <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+            <span>Katalog Game</span>
+          </button>
+          <button type="button" class="account-dropdown-item" data-nav="promo">
+            <i class="fa-solid fa-fire" aria-hidden="true"></i>
+            <span>Promo Diskon</span>
+            <span class="dropdown-badge promo" id="dropdownPromoBadge" hidden>0</span>
+          </button>
+          <button type="button" class="account-dropdown-item" data-nav="rentals">
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Sewa Saya</span>
+            <span class="dropdown-badge" id="dropdownActiveBadge" hidden>0</span>
+          </button>
+        </div>
+
+        <div class="account-dropdown-divider"></div>
+
+        <div class="account-dropdown-group">
+          <button type="button" class="account-dropdown-item" data-account-tab="profile">
+            <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+            <span>Profil Akun</span>
+          </button>
+          <button type="button" class="account-dropdown-item" data-account-tab="payments">
+            <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+            <span>Riwayat Pembayaran</span>
+          </button>
+          <button type="button" class="account-dropdown-item" data-account-tab="notifications">
+            <i class="fa-solid fa-bell" aria-hidden="true"></i>
+            <span>Notifikasi Saya</span>
+            <span class="dropdown-badge alert" id="dropdownNotifBadge" hidden>0</span>
+          </button>
+          <button type="button" class="account-dropdown-item" data-account-tab="security">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Ubah Password</span>
+          </button>
+        </div>
+
+        <div class="account-dropdown-divider"></div>
+
+        <div class="account-dropdown-group">
+          <a href="/admin.html" id="dropdownAdminLink" class="account-dropdown-item" hidden>
+            <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+            <span>Panel Admin</span>
+          </a>
+          <button type="button" id="dropdownLogoutBtn" class="account-dropdown-item danger">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-wrapper" id="notificationWrapper" hidden>
+    <button type="button" id="notificationBtn" class="notification-btn" aria-label="Notifikasi">
+        <i class="fa-solid fa-bell"></i>
+        <span id="notificationBadge" class="notification-badge" hidden>0</span>
+    </button>
+
+    <div id="notificationDropdown" class="notification-dropdown" hidden>
+        <div class="notification-header">
+            <div>
+                <h3>Notifikasi</h3>
+                <span id="notificationCount">Tidak ada notifikasi baru</span>
+            </div>
+
+            <button type="button" id="markAllNotificationsRead">
+                Tandai semua dibaca
+            </button>
+        </div>
+
+        <div id="userNotificationList" class="notification-list">
+            <div class="notification-empty">
+                <i class="fa-regular fa-bell-slash"></i>
+                <p>Belum ada notifikasi</p>
+            </div>
+        </div>
+    </div>
+</div>
+    <button id="logoutBtn" class="ghost small" hidden>
+      <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+      <span>Keluar</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section id="authSection" class="card auth">
+    <div class="login-logo">
+      <div class="logo-halo">
+        <img src="/logo.png" alt="ZexaPlay Logo">
+      </div>
+    </div>
+    <div class="auth-heading">
+      <h1 id="authHeadingTitle">Masuk ke ZexaPlay</h1>
+      <p id="authHeadingSub">Akses katalog game AAA cloud pilihanmu dalam hitungan detik.</p>
+    </div>
+    <div class="row auth-tabs" style="margin-bottom: 14px;">
+      <button id="tabLogin" class="ghost small" type="button" aria-pressed="true">Masuk</button>
+      <button id="tabRegister" class="ghost small" type="button" aria-pressed="false">Daftar</button>
+    </div>
+    <form id="authForm">
+      <label id="nameField">Nama lengkap<input name="name" placeholder="Contoh: Budi Santoso"></label>
+      <label>Email<input type="email" name="email" placeholder="nama@email.com" required></label>
+      <label>
+    Password
+    <div class="password-wrapper">
+        <input
+            type="password"
+            name="password"
+            id="authPassword"
+            minlength="6"
+            placeholder="Masukkan password"
+            autocomplete="current-password"
+            required
+        >
+        <button type="button" id="togglePassword" class="password-toggle">
+            <i class="fa-solid fa-eye"></i>
+        </button>
+    </div>
+</label>
+      <p id="authError" class="error" hidden></p>
+      <button type="submit" id="authSubmit">Masuk</button>
+      <div class="auth-perks" aria-label="Keunggulan ZexaPlay">
+        <span><i class="fa-solid fa-bolt"></i> Instan</span>
+        <span><i class="fa-solid fa-gamepad"></i> Game AAA</span>
+        <span><i class="fa-solid fa-qrcode"></i> QRIS</span>
+        <span><i class="fa-solid fa-shield-halved"></i> Aman</span>
+      </div>
+      <div class="auth-footer">
+        <span>© 2026 ZexaPlay</span>
+        <span>Cloud Gaming Rental Platform</span>
+      </div>
+    </form>
+  </section>
+
+  <section id="gamesSection" hidden>
+    <div class="customer-hero">
+      <div class="customer-hero-text">
+        <span class="section-eyebrow">ZEXAPLAY CLOUD LIBRARY</span>
+        <h2 id="customerGreeting">Selamat datang!</h2>
+        <p class="muted">Mainkan game AAA terbaru tanpa instalasi berat. Pilih durasi fleksibel, bayar instan, langsung gas main.</p>
+      </div>
+      <div class="customer-mini-stats">
+        <button type="button" class="mini-stat mini-stat-btn" data-stat-action="all-games">
+          <span class="mini-stat-icon purple"><i class="fa-solid fa-gamepad"></i></span>
+          <div>
+            <strong id="statTotalGames">0</strong>
+            <small>Total Game</small>
+          </div>
+        </button>
+        <button type="button" class="mini-stat mini-stat-btn" data-stat-action="free-slots">
+          <span class="mini-stat-icon green"><i class="fa-solid fa-signal"></i></span>
+          <div>
+            <strong id="statFreeSlots">0</strong>
+            <small>Slot Kosong</small>
+          </div>
+        </button>
+        <button type="button" class="mini-stat mini-stat-btn" data-stat-action="promo">
+          <span class="mini-stat-icon fire"><i class="fa-solid fa-tags"></i></span>
+          <div>
+            <strong id="statPromoGames">0</strong>
+            <small>Sedang Diskon</small>
+          </div>
+        </button>
+        <button type="button" class="mini-stat mini-stat-btn" data-stat-action="active-rentals">
+          <span class="mini-stat-icon blue"><i class="fa-solid fa-clock"></i></span>
+          <div>
+            <strong id="statActiveRentals">0</strong>
+            <small>Sewa Aktif</small>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <nav id="shortcutMenu" class="shortcut-menu" aria-label="Shortcut menu pelanggan">
+      <div class="shortcut-menu-head">
+        <span class="section-eyebrow">MENU PINTASAN</span>
+        <span class="muted">Akses cepat ke semua fitur akun &amp; penyewaanmu</span>
+      </div>
+      <div class="shortcut-grid">
+        <button type="button" class="shortcut-card" data-nav="catalog">
+          <span class="shortcut-icon purple"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></span>
+          <span class="shortcut-text">
+            <strong>Katalog Game</strong>
+            <small id="shortcutCatalogSub">Jelajahi semua game</small>
+          </span>
+        </button>
+        <button type="button" class="shortcut-card" id="shortcutPromoCard" data-nav="promo">
+          <span class="shortcut-icon fire"><i class="fa-solid fa-fire" aria-hidden="true"></i></span>
+          <span class="shortcut-text">
+            <strong>Promo Diskon</strong>
+            <small id="shortcutPromoSub">Cek penawaran hemat</small>
+          </span>
+        </button>
+        <button type="button" class="shortcut-card" data-nav="rentals">
+          <span class="shortcut-icon green"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></span>
+          <span class="shortcut-text">
+            <strong>Sewa Saya</strong>
+            <small>Riwayat &amp; countdown</small>
+          </span>
+          <span class="shortcut-badge" id="shortcutActiveBadge" hidden>0</span>
+        </button>
+        <button type="button" class="shortcut-card" data-account-tab="payments">
+          <span class="shortcut-icon blue"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span>
+          <span class="shortcut-text">
+            <strong>Riwayat Bayar</strong>
+            <small>Status &amp; invoice</small>
+          </span>
+        </button>
+        <button type="button" class="shortcut-card" data-account-tab="notifications">
+          <span class="shortcut-icon amber"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
+          <span class="shortcut-text">
+            <strong>Notifikasi</strong>
+            <small>Info &amp; pengingat</small>
+          </span>
+          <span class="shortcut-badge alert" id="shortcutNotifBadge" hidden>0</span>
+        </button>
+        <button type="button" class="shortcut-card" data-account-tab="profile">
+          <span class="shortcut-icon violet"><i class="fa-solid fa-user-gear" aria-hidden="true"></i></span>
+          <span class="shortcut-text">
+            <strong>Akun Pribadi</strong>
+            <small>Profil &amp; password</small>
+          </span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="promoShowcase" class="promo-showcase" hidden>
+      <div class="promo-showcase-head">
+        <div class="promo-pill"><i class="fa-solid fa-fire"></i> PROMO TERBATAS</div>
+        <h3>Lagi Diskon Spesial Hari Ini</h3>
+      </div>
+      <div id="promoCards" class="promo-cards"></div>
+    </div>
+
+    <div id="catalogAnchor" class="catalog-header">
+      <div>
+        <span class="section-eyebrow">KATALOG CLOUD GAMING</span>
+        <h2>Pilih Game Favoritmu</h2>
+        <p class="muted" id="catalogSubtitle">Pilih game, tentukan durasi sewa, dan langsung bermain.</p>
+      </div>
+      <div class="catalog-controls">
+        <button type="button" id="promoFilterBtn" class="promo-filter-btn" aria-pressed="false">
+          <i class="fa-solid fa-fire" aria-hidden="true"></i>
+          <span>Diskon</span>
+        </button>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" id="gameSearchInput" placeholder="Cari judul atau genre..." aria-label="Cari game">
+        </div>
+        <select id="genreFilter" aria-label="Filter genre">
+          <option value="all">Semua Genre</option>
+        </select>
+      </div>
+    </div>
+    <div id="games" class="games"></div>
+  </section>
+
+  
+<section id="myRentalsSection" hidden>
+    <div class="section-heading rentals-section-head">
+      <div>
+        <span class="section-eyebrow">RIWAYAT TRANSAKSI</span>
+        <h2>Sewa Saya</h2>
+        <p class="muted" id="rentalsSubtitle">Pantau status penyewaan, sisa waktu aktif, dan cetak invoice transaksimu.</p>
+      </div>
+      <div class="rentals-head-actions">
+        <button type="button" class="ghost small" data-account-tab="payments">
+          <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+          <span>Riwayat Bayar</span>
+        </button>
+        <button type="button" class="ghost small" id="refreshRentalsBtn" title="Muat ulang riwayat sewa">
+          <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+          <span>Segarkan</span>
+        </button>
+        <button type="button" class="small" data-nav="catalog">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          <span>Sewa Game</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card rentals-card">
+        <div class="rentals-toolbar">
+            <div class="rental-filter-tabs" id="rentalStatusTabs" role="tablist" aria-label="Filter status penyewaan">
+                <button type="button" class="filter-chip active" data-rental-filter="all" role="tab" aria-selected="true">
+                    Semua <span class="chip-count" id="countAllRentals">0</span>
+                </button>
+                <button type="button" class="filter-chip" data-rental-filter="active" role="tab" aria-selected="false">
+                    Berjalan <span class="chip-count active" id="countActiveRentals">0</span>
+                </button>
+                <button type="button" class="filter-chip" data-rental-filter="finished" role="tab" aria-selected="false">
+                    Selesai <span class="chip-count" id="countFinishedRentals">0</span>
+                </button>
+                <button type="button" class="filter-chip" data-rental-filter="cancelled" role="tab" aria-selected="false">
+                    Dibatalkan <span class="chip-count" id="countCancelledRentals">0</span>
+                </button>
+            </div>
+
+            <div class="search-box rental-search-box">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="rentalSearchInput" placeholder="Cari game atau #ID..." aria-label="Cari transaksi sewa">
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="rentals-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Game</th>
+                        <th>Jadwal Sewa</th>
+                        <th class="col-center">Durasi</th>
+                        <th>Pembayaran</th>
+                        <th class="col-right">Total</th>
+                        <th class="col-center">Status</th>
+                        <th class="col-right">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="myRentals"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section id="accountSection" hidden>
+    <div class="section-heading account-page-header">
+      <div>
+        <span class="section-eyebrow">AKUN PRIBADI</span>
+        <h2>Profil &amp; Pengaturan Akun</h2>
+        <p class="muted">Kelola informasi pribadi, ringkasan pembayaran, notifikasi, dan keamanan akun ZexaPlay.</p>
+      </div>
+      <button type="button" class="ghost small" data-nav="catalog">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>Kembali ke Katalog</span>
+      </button>
+    </div>
+
+    <div class="account-layout">
+      <aside class="card account-sidebar">
+        <div class="account-profile-brief">
+          <div class="user-avatar-lg" id="accountAvatar" aria-hidden="true">U</div>
+          <h3 id="accountSidebarName">-</h3>
+          <p class="muted" id="accountSidebarEmail">-</p>
+          <span class="role-chip" id="accountSidebarRole">Customer</span>
+          <div class="account-brief-meta">
+            <span><i class="fa-solid fa-hashtag" aria-hidden="true"></i> <strong id="accountSidebarId">-</strong></span>
+            <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <strong id="accountSidebarJoined">-</strong></span>
+          </div>
+        </div>
+
+        <div class="account-nav-label">MENU AKUN</div>
+        <div class="account-nav" role="tablist" aria-label="Menu akun pribadi">
+          <button type="button" class="account-nav-item active" data-tab="profile" role="tab" aria-selected="true">
+            <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+            <span>Profil Saya</span>
+          </button>
+          <button type="button" class="account-nav-item" data-tab="payments" role="tab" aria-selected="false">
+            <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+            <span>Ringkasan &amp; Pembayaran</span>
+          </button>
+          <button type="button" class="account-nav-item" data-tab="notifications" role="tab" aria-selected="false">
+            <i class="fa-solid fa-bell" aria-hidden="true"></i>
+            <span>Notifikasi Saya</span>
+            <span class="dropdown-badge alert" id="accountNotifBadge" hidden>0</span>
+          </button>
+          <button type="button" class="account-nav-item" data-tab="security" role="tab" aria-selected="false">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Keamanan &amp; Password</span>
+          </button>
+        </div>
+
+        <div class="account-divider"></div>
+
+        <div class="account-nav-label">PINTASAN MENU</div>
+        <div class="account-quick-links">
+          <button type="button" class="account-nav-item subtle" data-nav="catalog">
+            <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+            <span>Katalog Game</span>
+          </button>
+          <button type="button" class="account-nav-item subtle" data-nav="promo">
+            <i class="fa-solid fa-fire" aria-hidden="true"></i>
+            <span>Promo Diskon</span>
+            <span class="dropdown-badge promo" id="accountPromoBadge" hidden>0</span>
+          </button>
+          <button type="button" class="account-nav-item subtle" data-nav="rentals">
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Sewa Saya</span>
+            <span class="dropdown-badge" id="accountActiveRentalsBadge" hidden>0</span>
+          </button>
+          <a href="/admin.html" id="accountAdminLink" class="account-nav-item subtle" hidden>
+            <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+            <span>Panel Admin</span>
+          </a>
+          <button type="button" id="accountLogoutBtn" class="account-nav-item subtle danger">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            <span>Keluar dari Akun</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="account-content">
+        <!-- TAB: PROFIL SAYA -->
+        <div id="accountTabProfile" class="account-panel">
+          <div class="account-kpi-grid">
+            <div class="account-kpi">
+              <span class="mini-stat-icon purple"><i class="fa-solid fa-layer-group"></i></span>
+              <div>
+                <strong id="accStatTotalRentals">0</strong>
+                <small>Total Sewa</small>
+              </div>
+            </div>
+            <div class="account-kpi">
+              <span class="mini-stat-icon green"><i class="fa-solid fa-play"></i></span>
+              <div>
+                <strong id="accStatActiveRentals">0</strong>
+                <small>Sewa Aktif</small>
+              </div>
+            </div>
+            <div class="account-kpi">
+              <span class="mini-stat-icon blue"><i class="fa-solid fa-hourglass-half"></i></span>
+              <div>
+                <strong id="accStatTotalHours">0 jam</strong>
+                <small>Total Durasi</small>
+              </div>
+            </div>
+            <div class="account-kpi">
+              <span class="mini-stat-icon fire"><i class="fa-solid fa-coins"></i></span>
+              <div>
+                <strong id="accStatTotalSpent">Rp 0</strong>
+                <small>Total Belanja</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="card account-card">
+            <div class="account-card-head">
+              <div>
+                <h3>Informasi Pribadi</h3>
+                <p class="muted">Perbarui nama lengkap atau alamat email yang digunakan pada akun ZexaPlay.</p>
+              </div>
+            </div>
+
+            <form id="profileForm" class="account-form">
+              <div class="account-form-grid">
+                <label>Nama lengkap
+                  <input type="text" id="profileName" name="name" maxlength="100" required placeholder="Nama lengkap kamu">
+                </label>
+                <label>Alamat email
+                  <input type="email" id="profileEmail" name="email" maxlength="150" required placeholder="nama@email.com">
+                </label>
+              </div>
+
+              <div class="account-readonly-grid">
+                <div class="readonly-field">
+                  <span>ID Akun</span>
+                  <strong id="profileIdReadonly">-</strong>
+                </div>
+                <div class="readonly-field">
+                  <span>Role Akun</span>
+                  <strong id="profileRoleReadonly">-</strong>
+                </div>
+                <div class="readonly-field">
+                  <span>Tanggal Bergabung</span>
+                  <strong id="profileJoinedReadonly">-</strong>
+                </div>
+              </div>
+
+              <p id="profileFeedback" class="form-feedback" hidden></p>
+
+              <div class="account-form-actions">
+                <button type="submit" id="profileSubmitBtn">
+                  <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+                  <span>Simpan Perubahan</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card account-card">
+            <div class="account-card-head">
+              <div>
+                <h3>Pintasan Menu Tersedia</h3>
+                <p class="muted">Akses cepat ke menu yang aktif di halaman pelanggan ZexaPlay.</p>
+              </div>
+            </div>
+            <div class="account-shortcut-tiles">
+              <button type="button" class="account-tile" data-nav="catalog">
+                <span class="mini-stat-icon purple"><i class="fa-solid fa-gamepad"></i></span>
+                <div>
+                  <strong>Katalog Game</strong>
+                  <small>Pilih game &amp; sewa instan</small>
+                </div>
+              </button>
+              <button type="button" class="account-tile" data-nav="rentals">
+                <span class="mini-stat-icon green"><i class="fa-solid fa-clock-rotate-left"></i></span>
+                <div>
+                  <strong>Sewa Saya</strong>
+                  <small>Cek status &amp; batalkan sewa</small>
+                </div>
+              </button>
+              <button type="button" class="account-tile" data-account-tab="payments">
+                <span class="mini-stat-icon blue"><i class="fa-solid fa-wallet"></i></span>
+                <div>
+                  <strong>Riwayat Pembayaran</strong>
+                  <small>Lihat &amp; cetak invoice</small>
+                </div>
+              </button>
+              <button type="button" class="account-tile" data-account-tab="notifications">
+                <span class="mini-stat-icon amber"><i class="fa-solid fa-bell"></i></span>
+                <div>
+                  <strong>Notifikasi Saya</strong>
+                  <small>Peringatan 10 &amp; 5 menit</small>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: RINGKASAN & PEMBAYARAN -->
+        <div id="accountTabPayments" class="account-panel" hidden>
+          <div class="account-kpi-grid">
+            <div class="account-kpi">
+              <span class="mini-stat-icon green"><i class="fa-solid fa-circle-check"></i></span>
+              <div>
+                <strong id="payStatSpent">Rp 0</strong>
+                <small>Total Dibayar</small>
+              </div>
+            </div>
+            <div class="account-kpi">
+              <span class="mini-stat-icon fire"><i class="fa-solid fa-rotate-left"></i></span>
+              <div>
+                <strong id="payStatRefunded">Rp 0</strong>
+                <small>Total Refund</small>
+              </div>
+            </div>
+            <div class="account-kpi">
+              <span class="mini-stat-icon purple"><i class="fa-solid fa-receipt"></i></span>
+              <div>
+                <strong id="payStatCount">0</strong>
+                <small>Total Transaksi</small>
+              </div>
+            </div>
+            <div class="account-kpi">
+              <span class="mini-stat-icon blue"><i class="fa-solid fa-credit-card"></i></span>
+              <div>
+                <strong id="payStatFavorite">-</strong>
+                <small>Metode Favorit</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="card account-card">
+            <div class="account-card-head">
+              <div>
+                <h3>Riwayat Pembayaran</h3>
+                <p class="muted">Semua catatan pembayaran penyewaan milik akunmu beserta akses ke invoice.</p>
+              </div>
+              <button type="button" class="ghost small" data-nav="rentals">
+                <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                <span>Ke Sewa Saya</span>
+              </button>
+            </div>
+
+            <div class="rentals-toolbar account-toolbar">
+              <div class="rental-filter-tabs" id="paymentHistoryTabs" role="tablist" aria-label="Filter status pembayaran">
+                <button type="button" class="filter-chip active" data-payment-filter="all" role="tab" aria-selected="true">Semua</button>
+                <button type="button" class="filter-chip" data-payment-filter="paid" role="tab" aria-selected="false">Paid</button>
+                <button type="button" class="filter-chip" data-payment-filter="refunded" role="tab" aria-selected="false">Refunded</button>
+              </div>
+              <div class="search-box rental-search-box">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="paymentHistorySearch" placeholder="Cari game atau ID..." aria-label="Cari riwayat pembayaran">
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="rentals-table payments-table">
+                <thead>
+                  <tr>
+                    <th>ID Bayar</th>
+                    <th>Game</th>
+                    <th>Metode</th>
+                    <th class="col-right">Jumlah</th>
+                    <th class="col-center">Status</th>
+                    <th>Tanggal</th>
+                    <th class="col-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="accountPaymentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: NOTIFIKASI SAYA -->
+        <div id="accountTabNotifications" class="account-panel" hidden>
+          <div class="card account-card">
+            <div class="account-card-head">
+              <div>
+                <h3>Notifikasi Saya</h3>
+                <p class="muted" id="accountNotifCountText">Memuat notifikasi...</p>
+              </div>
+              <button type="button" class="ghost small" id="accountMarkAllRead">
+                <i class="fa-solid fa-check-double" aria-hidden="true"></i>
+                <span>Tandai Semua Dibaca</span>
+              </button>
+            </div>
+
+            <div class="rental-filter-tabs" id="accountNotifTabs" style="margin-bottom: 14px;" role="tablist" aria-label="Filter notifikasi">
+              <button type="button" class="filter-chip active" data-notif-filter="all" role="tab" aria-selected="true">Semua</button>
+              <button type="button" class="filter-chip" data-notif-filter="unread" role="tab" aria-selected="false">Belum Dibaca</button>
+            </div>
+
+            <div id="accountNotificationList" class="account-notification-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB: KEAMANAN & PASSWORD -->
+        <div id="accountTabSecurity" class="account-panel" hidden>
+          <div class="card account-card security-summary-card">
+            <div class="security-summary-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <h3>Status Keamanan Akun</h3>
+              <p class="muted">Akun dilindungi autentikasi JWT terenkripsi dan password ter-hash (bcrypt). Gunakan password unik minimal 6 karakter.</p>
+            </div>
+            <span class="status active">Aktif</span>
+          </div>
+
+          <div class="card account-card">
+            <div class="account-card-head">
+              <div>
+                <h3>Ubah Password</h3>
+                <p class="muted">Masukkan password saat ini untuk mengganti ke password baru.</p>
+              </div>
+            </div>
+
+            <form id="passwordForm" class="account-form">
+              <label>Password saat ini
+                <div class="password-wrapper">
+                  <input type="password" id="currentPassword" name="current_password" required autocomplete="current-password" placeholder="Masukkan password saat ini">
+                  <button type="button" class="password-toggle" data-toggle-target="currentPassword" aria-label="Tampilkan password">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </label>
+
+              <div class="account-form-grid">
+                <label>Password baru
+                  <div class="password-wrapper">
+                    <input type="password" id="newPassword" name="new_password" minlength="6" required autocomplete="new-password" placeholder="Minimal 6 karakter">
+                    <button type="button" class="password-toggle" data-toggle-target="newPassword" aria-label="Tampilkan password">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                  </div>
+                </label>
+
+                <label>Konfirmasi password baru
+                  <div class="password-wrapper">
+                    <input type="password" id="confirmPassword" name="confirm_password" minlength="6" required autocomplete="new-password" placeholder="Ulangi password baru">
+                    <button type="button" class="password-toggle" data-toggle-target="confirmPassword" aria-label="Tampilkan password">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                  </div>
+                </label>
+              </div>
+
+              <p id="passwordFeedback" class="form-feedback" hidden></p>
+
+              <div class="account-form-actions">
+                <button type="submit" id="passwordSubmitBtn">
+                  <i class="fa-solid fa-key" aria-hidden="true"></i>
+                  <span>Perbarui Password</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+<dialog id="transactionDialog">
+    <div class="transaction-modal">
+        <div class="transaction-modal-header">
+            <div>
+                <span class="transaction-label">DETAIL TRANSAKSI</span>
+                <h2>Informasi Penyewaan</h2>
+            </div>
+            <button type="button" id="closeTransactionDialog" aria-label="Tutup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="transactionDetails"></div>
+    </div>
+</dialog>
+</main>
+
+<dialog id="rentDialog">
+  <form id="rentForm">
+    <div class="rent-dialog-header">
+      <div>
+        <span class="section-eyebrow">SEWA GAME</span>
+        <h2 id="rentTitle"></h2>
+      </div>
+      <button type="button" id="closeRentDialog" class="dialog-close-btn" aria-label="Tutup">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div id="rentPreview" class="rent-preview" hidden>
+      <div id="rentCover" class="game-cover rent-cover"></div>
+      <div class="rent-meta">
+        <span id="rentGenre" class="game-genre-badge"></span>
+        <p id="rentDescription" class="rent-description"></p>
+      </div>
+    </div>
+    <label class="duration-label">
+    Durasi penyewaan
+    <div class="duration-control">
+        <button type="button" id="decreaseHours" aria-label="Kurangi durasi">
+            <i class="fa-solid fa-minus"></i>
+        </button>
+
+        <input
+            type="number"
+            name="hours"
+            id="rentalHours"
+            min="1"
+            max="24"
+            step="1"
+            value="1"
+            required
+        >
+
+        <button type="button" id="increaseHours" aria-label="Tambah durasi">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+    </div>
+    <small class="duration-hint">Minimal 1 jam, maksimal 24 jam</small>
+</label>
+    <label>Metode pembayaran
+      <select name="payment">
+        <option value="qris">QRIS</option>
+        <option value="ewallet">E-wallet</option>
+        <option value="transfer">Transfer bank</option>
+      </select>
+    </label>
+    <p id="rentTotal" class="muted"></p>
+    <p id="rentError" class="error" hidden></p>
+    <div class="row">
+      <button type="submit">Konfirmasi sewa</button>
+      <button type="button" id="rentCancel" class="ghost">Batal</button>
+    </div>
+  </form>
+</dialog>
+
+<nav id="mobileShortcutNav" class="mobile-shortcut-nav" aria-label="Navigasi cepat mobile" hidden>
+  <button type="button" class="mobile-nav-btn active" data-nav="catalog">
+    <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+    <span>Katalog</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" data-nav="promo">
+    <i class="fa-solid fa-fire" aria-hidden="true"></i>
+    <span>Promo</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" data-nav="rentals">
+    <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+    <span>Sewa</span>
+    <span class="mobile-nav-badge" id="mobileActiveBadge" hidden>0</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" data-nav="account">
+    <i class="fa-solid fa-user" aria-hidden="true"></i>
+    <span>Akun</span>
+    <span class="mobile-nav-badge alert" id="mobileNotifBadge" hidden>0</span>
+  </button>
+</nav>
+
+<div id="toast" hidden></div>
+
+<script>
+const $ = (sel) => document.querySelector(sel);
+const rupiah = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const STATUS = { active: 'Berjalan', finished: 'Selesai', cancelled: 'Dibatalkan' };
+const PAYMENT_META = {
+  qris: { label: 'QRIS', icon: 'fa-qrcode' },
+  ewallet: { label: 'E-WALLET', icon: 'fa-wallet' },
+  transfer: { label: 'TRANSFER', icon: 'fa-building-columns' }
+};
+const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+let session = JSON.parse(localStorage.getItem('session') || 'null');
+let mode = 'login';
+let currentGame = null;
+let allGames = [];
+let currentRentals = [];
+let promoOnlyFilter = false;
+let currentView = 'catalog';
+let currentAccountTab = 'profile';
+let rentalStatusFilter = 'all';
+let paymentHistoryFilter = 'all';
+let accountNotifFilter = 'all';
+let accountData = null;
+let accountPayments = [];
+let cachedNotifications = [];
+let lastExpiryRefreshAt = 0;
+
+function parseSqlDate(value) {
+  if (!value) return null;
+  const raw = String(value).trim();
+  const normalized = raw.includes('T') ? raw : raw.replace(' ', 'T');
+  const d = new Date(normalized);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function formatDateTimeID(value) {
+  const d = parseSqlDate(value);
+  if (!d) return value ? String(value) : '-';
+  const day = String(d.getDate()).padStart(2, '0');
+  const month = MONTHS_ID[d.getMonth()];
+  const year = d.getFullYear();
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${day} ${month} ${year}, ${hh}:${mm}`;
+}
+
+function formatDateID(value) {
+  const d = parseSqlDate(value);
+  if (!d) return '-';
+  return `${String(d.getDate()).padStart(2, '0')} ${MONTHS_ID[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function renderMethodBadge(method) {
+  const key = String(method || '').toLowerCase();
+  const meta = PAYMENT_META[key];
+  if (!meta) return `<span class="method-badge">${esc((method || '-').toUpperCase())}</span>`;
+  return `<span class="method-badge"><i class="fa-solid ${meta.icon}" aria-hidden="true"></i> ${meta.label}</span>`;
+}
+
+function getInitial(name) {
+  const clean = String(name || '').trim();
+  const match = clean.match(/[A-Za-z0-9]/);
+  return match ? match[0].toUpperCase() : 'U';
+}
+
+function setBadge(el, count) {
+  if (!el) return;
+  const n = Number(count) || 0;
+  el.textContent = n > 99 ? '99+' : String(n);
+  el.hidden = n <= 0;
+}
+
+function showFeedback(el, message, type = 'success') {
+  if (!el) return;
+  el.textContent = message;
+  el.className = `form-feedback ${type}`;
+  el.hidden = false;
+}
+
+function closeAllDropdowns() {
+  const notifDrop = $('#notificationDropdown');
+  if (notifDrop) notifDrop.hidden = true;
+  const accDrop = $('#accountDropdown');
+  if (accDrop) accDrop.hidden = true;
+  $('#accountMenuBtn')?.setAttribute('aria-expanded', 'false');
+}
+
+function getPricing(game) {
+  const base = Number(game?.price_per_hour || 0);
+  const discount = Math.max(0, Math.min(90, Number(game?.discount_percent || 0)));
+  const computedFinal = game?.discounted_price !== undefined
+    ? Number(game.discounted_price)
+    : Math.round((base * (100 - discount)) / 100);
+  const finalPrice = discount > 0 ? computedFinal : base;
+  return { base, discount, finalPrice, savings: Math.max(0, base - finalPrice) };
+}
+
+function handleCoverError(img) {
+  const wrap = img.closest('.game-cover');
+  if (!wrap) return;
+  wrap.classList.add('no-cover');
+  wrap.querySelectorAll('img').forEach((el) => el.remove());
+  if (!wrap.querySelector('.fallback-icon')) {
+    const icon = document.createElement('i');
+    icon.className = 'fa-solid fa-gamepad fallback-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    wrap.prepend(icon);
+  }
+}
+
+function buildCoverMarkup(coverUrl, title, extraClass = '') {
+  const cls = extraClass ? ` ${extraClass}` : '';
+  if (!coverUrl) {
+    return `<div class="game-cover no-cover${cls}">
+      <i class="fa-solid fa-gamepad fallback-icon" aria-hidden="true"></i>
+    </div>`;
+  }
+  const safeSrc = esc(coverUrl);
+  return `<div class="game-cover${cls}">
+    <img class="game-cover-bg" src="${safeSrc}" alt="" aria-hidden="true" loading="lazy">
+    <img class="game-cover-img" src="${safeSrc}" alt="Cover ${esc(title)}" loading="lazy" onerror="handleCoverError(this)">
+  </div>`;
+}
+
+async function api(path, { method = 'GET', body } = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (session) headers.Authorization = 'Bearer ' + session.token;
+  const res = await fetch(path, { method, headers, body: body && JSON.stringify(body) });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && session) logout();
+  if (!res.ok) throw new Error(data.error || data.message || 'Permintaan gagal.');
+  return data;
+}
+
+function logout() {
+  session = null;
+  currentGame = null;
+  allGames = [];
+  currentRentals = [];
+  accountData = null;
+  accountPayments = [];
+  cachedNotifications = [];
+  promoOnlyFilter = false;
+  rentalStatusFilter = 'all';
+  paymentHistoryFilter = 'all';
+  accountNotifFilter = 'all';
+  currentView = 'catalog';
+  currentAccountTab = 'profile';
+  $('#promoFilterBtn')?.setAttribute('aria-pressed', 'false');
+  if ($('#rentalSearchInput')) $('#rentalSearchInput').value = '';
+  if ($('#paymentHistorySearch')) $('#paymentHistorySearch').value = '';
+  if ($('#profileFeedback')) $('#profileFeedback').hidden = true;
+  if ($('#passwordFeedback')) $('#passwordFeedback').hidden = true;
+  $('#passwordForm')?.reset();
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  localStorage.removeItem('session');
+  if (window.userNotificationTimer) {
+    clearInterval(window.userNotificationTimer);
+    window.userNotificationTimer = null;
+  }
+  if (window.rentalCountdownTimer) {
+    clearInterval(window.rentalCountdownTimer);
+    window.rentalCountdownTimer = null;
+  }
+  closeAllDropdowns();
+  updateNotificationBadges(0);
+  const count = $('#notificationCount');
+  if (count) count.textContent = 'Tidak ada notifikasi baru';
+  const list = $('#userNotificationList');
+  if (list) {
+    list.innerHTML = `
+      <div class="notification-empty">
+        <i class="fa-regular fa-bell-slash"></i>
+        <p>Belum ada notifikasi</p>
+      </div>`;
+  }
+  $('#rentDialog')?.close();
+  $('#transactionDialog')?.close();
+  showApp();
+}
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => (t.hidden = true), 3500);
+}
+
+function setMode(next) {
+    mode = next;
+
+    const authForm = $('#authForm');
+
+    // Animasi ulang ketika mode berubah
+    authForm.style.animation = 'none';
+    void authForm.offsetWidth;
+    authForm.style.animation = '';
+
+    $('#nameField').hidden = mode === 'login';
+    $('#authForm [name=name]').required = mode === 'register';
+
+    $('#authSubmit').textContent =
+        mode === 'login' ? 'Masuk' : 'Buat akun';
+
+    $('#authHeadingTitle').textContent =
+        mode === 'login' ? 'Masuk ke ZexaPlay' : 'Buat Akun ZexaPlay';
+
+    $('#authHeadingSub').textContent =
+        mode === 'login'
+            ? 'Akses katalog game AAA cloud pilihanmu dalam hitungan detik.'
+            : 'Daftar gratis untuk mulai menyewa dan bermain game AAA terkini.';
+
+    $('#tabLogin').setAttribute(
+        'aria-pressed',
+        mode === 'login'
+    );
+
+    $('#tabRegister').setAttribute(
+        'aria-pressed',
+        mode === 'register'
+    );
+
+    $('#authError').hidden = true;
+}
+
+function splitGenres(genreText) {
+  return String(genreText || '')
+    .split(',')
+    .map((g) => g.trim())
+    .filter(Boolean);
+}
+
+function populateGenreFilter(games) {
+  const select = $('#genreFilter');
+  if (!select) return;
+  const current = select.value || 'all';
+  const genres = [...new Set(games.flatMap((g) => splitGenres(g.genre)))]
+    .sort((a, b) => a.localeCompare(b, 'id'));
+  select.innerHTML = `<option value="all">Semua Genre</option>` +
+    genres.map((genre) => `<option value="${esc(genre)}">${esc(genre)}</option>`).join('');
+  select.value = genres.includes(current) ? current : 'all';
+}
+
+function renderPromoTickerAndShowcase(games) {
+  const promoGames = games.filter((g) => getPricing(g).discount > 0);
+  const ticker = $('#promoTicker');
+  const track = $('#promoTickerTrack');
+  const showcase = $('#promoShowcase');
+  const cards = $('#promoCards');
+
+  if (!promoGames.length) {
+    if (ticker) ticker.hidden = true;
+    document.body.classList.remove('has-promo-ticker');
+    if (showcase) showcase.hidden = true;
+    return;
+  }
+
+  if (ticker && track) {
+    const buildItems = () => promoGames.map((g) => {
+      const p = getPricing(g);
+      return `<button type="button" class="promo-ticker-item" data-promo-rent="${g.id}">
+        <span class="ticker-tag"><i class="fa-solid fa-fire"></i> DISKON ${p.discount}%</span>
+        <strong>${esc(g.title)}</strong>
+        <span class="ticker-old">${rupiah(p.base)}</span>
+        <i class="fa-solid fa-arrow-right ticker-arrow" aria-hidden="true"></i>
+        <span class="ticker-new">${rupiah(p.finalPrice)}/jam</span>
+      </button>`;
+    }).join('<span class="ticker-sep" aria-hidden="true">✦</span>');
+
+    const groupHtml = `<div class="promo-ticker-group">${buildItems()}</div>`;
+    track.innerHTML = groupHtml + groupHtml;
+    ticker.hidden = false;
+    document.body.classList.add('has-promo-ticker');
+  }
+
+  if (showcase && cards) {
+    cards.innerHTML = promoGames.map((g) => {
+      const p = getPricing(g);
+      const free = Math.max(0, Number(g.slots_free) || 0);
+      return `<div class="promo-card">
+        <div class="promo-card-thumb">
+          ${buildCoverMarkup(g.cover_image, g.title, 'promo-thumb-cover')}
+          <span class="promo-card-badge">-${p.discount}%</span>
+        </div>
+        <div class="promo-card-body">
+          <h4>${esc(g.title)}</h4>
+          <div class="promo-card-prices">
+            <span class="price-original">${rupiah(p.base)}</span>
+            <strong>${rupiah(p.finalPrice)}<small>/jam</small></strong>
+          </div>
+          <span class="promo-card-save">Hemat ${rupiah(p.savings)}/jam</span>
+        </div>
+        <button type="button" class="promo-card-btn" data-rent="${g.id}" ${!session || free <= 0 ? 'disabled' : ''}>
+          <i class="fa-solid fa-bolt"></i> ${free > 0 ? 'Sewa Promo' : 'Penuh'}
+        </button>
+      </div>`;
+    }).join('');
+    showcase.hidden = false;
+  }
+}
+
+function updateCustomerStats() {
+  const freeSlots = allGames.reduce((sum, g) => sum + Math.max(0, Number(g.slots_free) || 0), 0);
+  const promoGames = allGames.filter((g) => getPricing(g).discount > 0);
+  const promoCount = promoGames.length;
+  const maxDiscount = promoGames.reduce((max, g) => Math.max(max, getPricing(g).discount), 0);
+  const activeCount = currentRentals.filter((r) => r.status === 'active').length;
+
+  const totalGamesEl = $('#statTotalGames');
+  if (totalGamesEl) {
+    totalGamesEl.textContent = allGames.length;
+    $('#statFreeSlots').textContent = freeSlots;
+    $('#statPromoGames').textContent = promoCount;
+    $('#statActiveRentals').textContent = activeCount;
+  }
+
+  const catalogSub = $('#shortcutCatalogSub');
+  if (catalogSub) {
+    catalogSub.textContent = allGames.length
+      ? `${allGames.length} game • ${freeSlots} slot kosong`
+      : 'Jelajahi semua game';
+  }
+
+  const promoSub = $('#shortcutPromoSub');
+  if (promoSub) {
+    promoSub.textContent = promoCount > 0
+      ? `${promoCount} game • Hemat s.d. ${maxDiscount}%`
+      : 'Belum ada promo aktif';
+  }
+
+  setBadge($('#navPromoBadge'), promoCount);
+  setBadge($('#dropdownPromoBadge'), promoCount);
+  setBadge($('#accountPromoBadge'), promoCount);
+
+  setBadge($('#navActiveRentalsBadge'), activeCount);
+  setBadge($('#dropdownActiveBadge'), activeCount);
+  setBadge($('#shortcutActiveBadge'), activeCount);
+  setBadge($('#accountActiveRentalsBadge'), activeCount);
+  setBadge($('#mobileActiveBadge'), activeCount);
+}
+
+function updateNotificationBadges(unreadCount) {
+  setBadge($('#notificationBadge'), unreadCount);
+  setBadge($('#dropdownNotifBadge'), unreadCount);
+  setBadge($('#shortcutNotifBadge'), unreadCount);
+  setBadge($('#accountNotifBadge'), unreadCount);
+  setBadge($('#mobileNotifBadge'), unreadCount);
+}
+
+function syncUserIdentityUI() {
+  const user = accountData?.user || session?.user;
+  if (!user) return;
+  const initial = getInitial(user.name);
+  const roleLabel = user.role === 'admin' ? 'Admin' : 'Customer';
+  const emailText = user.email || '-';
+  const joinedText = user.created_at ? formatDateID(user.created_at) : '-';
+
+  const userNameEl = $('#userName');
+  if (userNameEl) userNameEl.textContent = user.name;
+
+  const greeting = $('#customerGreeting');
+  if (greeting) greeting.textContent = `Halo, ${user.name}!`;
+
+  ['#headerUserAvatar', '#dropdownUserAvatar', '#accountAvatar'].forEach((sel) => {
+    const el = $(sel);
+    if (el) el.textContent = initial;
+  });
+
+  if ($('#dropdownUserName')) $('#dropdownUserName').textContent = user.name;
+  if ($('#dropdownUserEmail')) $('#dropdownUserEmail').textContent = emailText;
+  const dropRole = $('#dropdownUserRole');
+  if (dropRole) {
+    dropRole.textContent = roleLabel;
+    dropRole.className = `role-chip${user.role === 'admin' ? ' admin' : ''}`;
+  }
+
+  if ($('#accountSidebarName')) $('#accountSidebarName').textContent = user.name;
+  if ($('#accountSidebarEmail')) $('#accountSidebarEmail').textContent = emailText;
+  const sideRole = $('#accountSidebarRole');
+  if (sideRole) {
+    sideRole.textContent = roleLabel;
+    sideRole.className = `role-chip${user.role === 'admin' ? ' admin' : ''}`;
+  }
+  if ($('#accountSidebarId')) $('#accountSidebarId').textContent = `ID Akun ${user.id}`;
+  if ($('#accountSidebarJoined')) $('#accountSidebarJoined').textContent = joinedText !== '-' ? `Gabung ${joinedText}` : '-';
+
+  if ($('#profileIdReadonly')) $('#profileIdReadonly').textContent = `#${user.id}`;
+  if ($('#profileRoleReadonly')) $('#profileRoleReadonly').textContent = roleLabel;
+  if ($('#profileJoinedReadonly')) $('#profileJoinedReadonly').textContent = joinedText;
+}
+
+function applyGameFilters() {
+  const keyword = ($('#gameSearchInput')?.value || '').toLowerCase().trim();
+  const selectedGenre = $('#genreFilter')?.value || 'all';
+  const filtered = allGames.filter((g) => {
+    const gameGenres = splitGenres(g.genre);
+    const matchGenre = selectedGenre === 'all' || gameGenres.includes(selectedGenre);
+    const matchPromo = !promoOnlyFilter || getPricing(g).discount > 0;
+    const matchKeyword = !keyword ||
+      String(g.title || '').toLowerCase().includes(keyword) ||
+      String(g.genre || '').toLowerCase().includes(keyword) ||
+      String(g.description || '').toLowerCase().includes(keyword);
+    return matchGenre && matchPromo && matchKeyword;
+  });
+
+  const subtitle = $('#catalogSubtitle');
+  if (subtitle) {
+    subtitle.textContent = allGames.length
+      ? `Menampilkan ${filtered.length} dari ${allGames.length} game tersedia.`
+      : 'Belum ada game di katalog.';
+  }
+  renderGames(filtered);
+}
+
+function renderGames(games) {
+  const container = $('#games');
+  if (!games.length) {
+    container.innerHTML = `
+      <div class="games-empty">
+        <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+        <h3>Game tidak ditemukan</h3>
+        <p class="muted">Coba ubah kata kunci pencarian, nonaktifkan filter diskon, atau pilih genre lain.</p>
+        <button type="button" class="ghost small" id="resetGameFiltersBtn">Reset Filter</button>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = games.map((g) => {
+    const p = getPricing(g);
+    const hasDiscount = p.discount > 0;
+    const free = Math.max(0, Number(g.slots_free) || 0);
+    const totalSlots = Math.max(0, Number(g.stream_slots) || 0);
+    const used = Math.max(0, totalSlots - free);
+    const meter = Array.from({ length: totalSlots }, (_, i) =>
+      `<span class="slot${i < used ? ' used' : ''}"></span>`).join('');
+    const label = !session ? 'Masuk untuk menyewa' : free > 0 ? 'Sewa Sekarang' : 'Slot Penuh';
+    const disabled = !session || free <= 0 ? 'disabled' : '';
+    const availabilityClass = free > 0 ? 'available' : 'full';
+    const availabilityLabel = free > 0 ? `${free} slot tersedia` : 'Penuh';
+    const discountBadge = hasDiscount
+      ? `<span class="game-discount-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i> -${p.discount}%</span>`
+      : '';
+    const coverHtml = g.cover_image
+      ? `<div class="game-cover">
+          <img class="game-cover-bg" src="${esc(g.cover_image)}" alt="" aria-hidden="true" loading="lazy">
+          <img class="game-cover-img" src="${esc(g.cover_image)}" alt="Cover ${esc(g.title)}" loading="lazy" onerror="handleCoverError(this)">
+          ${discountBadge}
+          <span class="game-availability ${availabilityClass}">${availabilityLabel}</span>
+        </div>`
+      : `<div class="game-cover no-cover">
+          <i class="fa-solid fa-gamepad fallback-icon" aria-hidden="true"></i>
+          ${discountBadge}
+          <span class="game-availability ${availabilityClass}">${availabilityLabel}</span>
+        </div>`;
+
+    const priceHtml = hasDiscount
+      ? `<div class="price-block">
+           <div class="price-meta">
+             <span class="price-original">${rupiah(p.base)}</span>
+             <span class="price-save">Hemat ${rupiah(p.savings)}</span>
+           </div>
+           <div class="price is-promo">${rupiah(p.finalPrice)} <span>/ jam</span></div>
+         </div>`
+      : `<div class="price">${rupiah(p.base)} <span>/ jam</span></div>`;
+
+    const genreBadges = splitGenres(g.genre)
+      .map((tag) => `<span class="game-genre-badge">${esc(tag)}</span>`)
+      .join('');
+    return `
+      <article class="card game${hasDiscount ? ' is-discounted' : ''}">
+        ${coverHtml}
+        <div class="game-body">
+          <div class="game-genre-list">${genreBadges}</div>
+          <h3>${esc(g.title)}</h3>
+          <p class="game-desc">${esc(g.description || 'Siap dimainkan melalui cloud gaming ZexaPlay.')}</p>
+          <div class="game-footer">
+            ${priceHtml}
+            <div class="slots" role="img" aria-label="${free} dari ${totalSlots} slot kosong">
+              <div class="slot-meter">${meter}</div>
+              <span>${free}/${totalSlots} slot kosong</span>
+            </div>
+            <button data-rent="${g.id}" ${disabled}>
+              <i class="fa-solid ${free > 0 ? 'fa-play' : 'fa-ban'}" aria-hidden="true"></i>
+              <span>${label}</span>
+            </button>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+
+
+function setActiveNav(key) {
+  document.querySelectorAll('.header-nav-btn, .mobile-nav-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.nav === key);
+  });
+}
+
+function setAccountTab(tab, updateHash = true) {
+  const allowed = ['profile', 'payments', 'notifications', 'security'];
+  const nextTab = allowed.includes(tab) ? tab : 'profile';
+  currentAccountTab = nextTab;
+
+  document.querySelectorAll('.account-nav-item[data-tab]').forEach((btn) => {
+    const active = btn.dataset.tab === nextTab;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  $('#accountTabProfile').hidden = nextTab !== 'profile';
+  $('#accountTabPayments').hidden = nextTab !== 'payments';
+  $('#accountTabNotifications').hidden = nextTab !== 'notifications';
+  $('#accountTabSecurity').hidden = nextTab !== 'security';
+
+  if (updateHash) {
+    const hashMap = {
+      profile: '#akun',
+      payments: '#akun/pembayaran',
+      notifications: '#akun/notifikasi',
+      security: '#akun/keamanan'
+    };
+    if (window.location.hash !== hashMap[nextTab]) {
+      history.replaceState(null, '', hashMap[nextTab]);
+    }
+  }
+
+  if (session) {
+    if (nextTab === 'payments') loadAccountPayments();
+    if (nextTab === 'notifications') loadUserNotifications();
+  }
+}
+
+function navigateTo(target, opts = {}) {
+  if (!session) return;
+  closeAllDropdowns();
+
+  if (target === 'account') {
+    currentView = 'account';
+    $('#gamesSection').hidden = true;
+    $('#myRentalsSection').hidden = true;
+    $('#accountSection').hidden = false;
+    setActiveNav('account');
+    setAccountTab(opts.tab || currentAccountTab, !opts.skipHash);
+    loadAccountOverview();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  const wasAccount = currentView === 'account';
+  currentView = 'catalog';
+  $('#gamesSection').hidden = false;
+  $('#myRentalsSection').hidden = false;
+  $('#accountSection').hidden = true;
+
+  if (target === 'promo') {
+    setActiveNav('promo');
+    if (!opts.skipHash) history.replaceState(null, '', '#promo');
+    const promoSection = $('#promoShowcase');
+    if (promoSection && !promoSection.hidden) {
+      setTimeout(() => promoSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), wasAccount ? 40 : 0);
+    } else {
+      promoOnlyFilter = true;
+      $('#promoFilterBtn')?.setAttribute('aria-pressed', 'true');
+      applyGameFilters();
+      setTimeout(() => $('#catalogAnchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), wasAccount ? 40 : 0);
+    }
+    return;
+  }
+
+  if (target === 'rentals') {
+    setActiveNav('rentals');
+    if (!opts.skipHash) history.replaceState(null, '', '#sewa-saya');
+    if (opts.rentalFilter) {
+      setRentalFilter(opts.rentalFilter);
+    }
+    setTimeout(() => $('#myRentalsSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), wasAccount ? 40 : 0);
+    return;
+  }
+
+  // default: catalog
+  setActiveNav('catalog');
+  if (!opts.skipHash) history.replaceState(null, '', '#katalog');
+  if (opts.resetPromo) {
+    promoOnlyFilter = false;
+    $('#promoFilterBtn')?.setAttribute('aria-pressed', 'false');
+    if ($('#gameSearchInput')) $('#gameSearchInput').value = '';
+    if ($('#genreFilter')) $('#genreFilter').value = 'all';
+    applyGameFilters();
+  }
+  if (opts.scroll === 'top') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    setTimeout(() => $('#catalogAnchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), wasAccount ? 40 : 0);
+  }
+}
+
+function restoreViewFromHash() {
+  if (!session) return;
+  const hash = (window.location.hash || '').toLowerCase();
+  if (hash === '#akun' || hash === '#akun/profil') {
+    navigateTo('account', { tab: 'profile', skipHash: true });
+  } else if (hash === '#akun/pembayaran') {
+    navigateTo('account', { tab: 'payments', skipHash: true });
+  } else if (hash === '#akun/notifikasi') {
+    navigateTo('account', { tab: 'notifications', skipHash: true });
+  } else if (hash === '#akun/keamanan') {
+    navigateTo('account', { tab: 'security', skipHash: true });
+  } else if (hash === '#sewa-saya') {
+    navigateTo('rentals', { skipHash: true });
+  } else if (hash === '#promo') {
+    navigateTo('promo', { skipHash: true });
+  } else {
+    currentView = 'catalog';
+    $('#gamesSection').hidden = false;
+    $('#myRentalsSection').hidden = false;
+    $('#accountSection').hidden = true;
+    setActiveNav('catalog');
+  }
+}
+
+function setRentalFilter(nextFilter) {
+  rentalStatusFilter = nextFilter;
+  document.querySelectorAll('#rentalStatusTabs [data-rental-filter]').forEach((btn) => {
+    const active = btn.dataset.rentalFilter === nextFilter;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+  applyRentalFilters();
+}
+
+function renderRentals(rows) {
+  currentRentals = Array.isArray(rows) ? rows : [];
+  applyRentalFilters();
+}
+
+function applyRentalFilters() {
+  const counts = {
+    all: currentRentals.length,
+    active: currentRentals.filter((r) => r.status === 'active').length,
+    finished: currentRentals.filter((r) => r.status === 'finished').length,
+    cancelled: currentRentals.filter((r) => r.status === 'cancelled').length
+  };
+
+  if ($('#countAllRentals')) $('#countAllRentals').textContent = counts.all;
+  if ($('#countActiveRentals')) $('#countActiveRentals').textContent = counts.active;
+  if ($('#countFinishedRentals')) $('#countFinishedRentals').textContent = counts.finished;
+  if ($('#countCancelledRentals')) $('#countCancelledRentals').textContent = counts.cancelled;
+
+  const keyword = ($('#rentalSearchInput')?.value || '').toLowerCase().trim();
+  const filtered = currentRentals.filter((r) => {
+    const matchStatus = rentalStatusFilter === 'all' || r.status === rentalStatusFilter;
+    const matchKeyword = !keyword ||
+      String(r.title || '').toLowerCase().includes(keyword) ||
+      String(r.id || '').includes(keyword.replace('#', '')) ||
+      String(r.payment_method || '').toLowerCase().includes(keyword);
+    return matchStatus && matchKeyword;
+  });
+
+  const subtitle = $('#rentalsSubtitle');
+  if (subtitle) {
+    subtitle.textContent = currentRentals.length
+      ? `Menampilkan ${filtered.length} dari ${currentRentals.length} transaksi penyewaan.`
+      : 'Belum ada transaksi penyewaan. Mulai sewa game pertamamu sekarang!';
+  }
+
+  const tbody = $('#myRentals');
+  if (!tbody) return;
+
+  if (!filtered.length) {
+    const hasFilters = rentalStatusFilter !== 'all' || keyword.length > 0;
+    tbody.innerHTML = `
+      <tr class="empty-row">
+        <td colspan="8" class="table-empty-cell">
+          <div class="table-empty-box">
+            <i class="fa-solid ${hasFilters ? 'fa-filter-circle-xmark' : 'fa-gamepad'}" aria-hidden="true"></i>
+            <strong>${hasFilters ? 'Tidak ada transaksi yang cocok' : 'Belum ada riwayat penyewaan'}</strong>
+            <p>${hasFilters ? 'Coba ubah filter status atau kata kunci pencarian.' : 'Pilih game favoritmu dari katalog untuk mulai bermain.'}</p>
+            ${hasFilters
+              ? `<button type="button" class="ghost small" id="resetRentalFiltersBtn">Reset Filter</button>`
+              : `<button type="button" class="small" data-nav="catalog"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Jelajahi Katalog</button>`}
+          </div>
+        </td>
+      </tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((r) => {
+    const payStatus = String(r.payment_status || 'paid').toLowerCase();
+    const payStatusLabel = payStatus === 'refunded' ? 'Refunded' : 'Paid';
+    const isActive = r.status === 'active';
+    const statusLabel = STATUS[r.status] || r.status;
+
+    return `
+      <tr class="${isActive ? 'is-active-row' : ''}">
+        <td data-label="ID">
+          <button type="button" class="transaction-detail-btn" data-detail="${r.id}">
+            #${esc(r.id)}
+          </button>
+        </td>
+        <td data-label="Game">
+          <div class="table-game-cell">
+            ${buildCoverMarkup(r.cover_image, r.title, 'table-game-thumb')}
+            <span class="table-game-title">${esc(r.title)}</span>
+          </div>
+        </td>
+        <td data-label="Jadwal Sewa">
+          <div class="schedule-cell">
+            <div class="schedule-line">
+              <span class="schedule-label">Mulai</span>
+              <span>${esc(formatDateTimeID(r.start_time))}</span>
+            </div>
+            <div class="schedule-line">
+              <span class="schedule-label">Selesai</span>
+              <span>${esc(formatDateTimeID(r.end_time))}</span>
+            </div>
+          </div>
+        </td>
+        <td data-label="Durasi" class="col-center">
+          <span class="duration-pill">
+            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+            ${esc(r.duration)} jam
+          </span>
+        </td>
+        <td data-label="Pembayaran">
+          <div class="payment-cell">
+            ${renderMethodBadge(r.payment_method)}
+            <span class="pay-state ${esc(payStatus)}">${payStatusLabel}</span>
+          </div>
+        </td>
+        <td data-label="Total" class="col-right">
+          <span class="price-cell">${rupiah(r.total_price)}</span>
+        </td>
+        <td data-label="Status" class="col-center">
+          <div class="status-cell">
+            <span class="status-badge-pill ${esc(r.status)}">
+              <span class="status-dot" aria-hidden="true"></span>
+              ${esc(statusLabel)}
+            </span>
+            ${isActive ? `
+              <div class="rental-countdown"
+                   data-countdown="${r.id}"
+                   data-end-time="${esc(r.end_time)}">
+                <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
+                <span>--:--:--</span>
+              </div>
+            ` : ''}
+          </div>
+        </td>
+        <td data-label="Aksi" class="col-right">
+          <div class="table-actions">
+            <button type="button" class="btn-table-detail" data-detail="${r.id}" title="Lihat detail &amp; invoice">
+              <i class="fa-solid fa-file-invoice" aria-hidden="true"></i>
+              <span>Detail</span>
+            </button>
+            ${isActive ? `
+              <button type="button" class="btn-table-cancel" data-cancel="${r.id}" title="Batalkan penyewaan">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                <span>Batalkan</span>
+              </button>
+            ` : ''}
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  updateRentalCountdowns();
+}
+
+function updateRentalCountdowns() {
+    if (window.rentalCountdownTimer) {
+        clearInterval(window.rentalCountdownTimer);
+    }
+
+    function update() {
+        document.querySelectorAll('[data-countdown]').forEach((element) => {
+            const textEl = element.querySelector('span') || element;
+            const endTime = element.dataset.endTime.replace(' ', 'T');
+            const endDate = new Date(endTime);
+            const remaining = Math.floor(
+                (endDate.getTime() - Date.now()) / 1000
+            );
+
+            if (isNaN(remaining)) {
+                textEl.textContent = 'Waktu tidak valid';
+                return;
+            }
+
+            if (remaining <= 0) {
+                textEl.textContent = 'Waktu habis';
+                element.classList.add('expired');
+
+                const now = Date.now();
+                if (now - lastExpiryRefreshAt > 15000) {
+                    lastExpiryRefreshAt = now;
+                    refreshAll();
+                }
+
+                return;
+            }
+
+            const hours = Math.floor(remaining / 3600);
+            const minutes = Math.floor((remaining % 3600) / 60);
+            const seconds = remaining % 60;
+
+            textEl.textContent =
+                `${String(hours).padStart(2, '0')}:` +
+                `${String(minutes).padStart(2, '0')}:` +
+                `${String(seconds).padStart(2, '0')}`;
+        });
+    }
+
+    update();
+    window.rentalCountdownTimer = setInterval(update, 1000);
+}
+
+async function openTransactionDetail(id) {
+    const rentalId = Number(id);
+    if (!rentalId) return;
+
+    let rental = currentRentals.find((r) => Number(r.id) === rentalId);
+    if (!rental && session) {
+        try {
+            const fresh = await api('/api/rentals/mine');
+            renderRentals(fresh);
+            rental = currentRentals.find((r) => Number(r.id) === rentalId);
+        } catch (err) {
+            toast(err.message);
+            return;
+        }
+    }
+    if (!rental) return;
+
+    $('#transactionDetails').innerHTML = `
+        <div class="transaction-game-banner">
+            ${buildCoverMarkup(rental.cover_image, rental.title, 'transaction-cover')}
+            <div>
+                <span class="transaction-label">GAME</span>
+                <strong>${esc(rental.title)}</strong>
+                <span class="status-badge-pill ${esc(rental.status)}">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    ${esc(STATUS[rental.status] || rental.status)}
+                </span>
+            </div>
+        </div>
+        <div class="transaction-id">
+            <span>ID Transaksi</span>
+            <strong>#${esc(rental.id)}</strong>
+        </div>
+        <button type="button" class="print-invoice-btn" data-print="${esc(rental.id)}">
+            <i class="fa-solid fa-file-invoice"></i>
+            Cetak Invoice
+        </button>
+
+        <div class="transaction-detail-list">
+            <div>
+                <span>Nama Game</span>
+                <strong>${esc(rental.title)}</strong>
+            </div>
+            <div>
+                <span>Waktu Mulai</span>
+                <strong>${esc(formatDateTimeID(rental.start_time))}</strong>
+            </div>
+            <div>
+                <span>Waktu Selesai</span>
+                <strong>${esc(formatDateTimeID(rental.end_time))}</strong>
+            </div>
+            <div>
+                <span>Durasi</span>
+                <strong>${esc(rental.duration)} jam</strong>
+            </div>
+            <div>
+                <span>Metode Pembayaran</span>
+                <strong>${esc((rental.payment_method || '-').toUpperCase())}</strong>
+            </div>
+            <div>
+                <span>Status Pembayaran</span>
+                <strong>${esc((rental.payment_status || '-').toUpperCase())}</strong>
+            </div>
+        </div>
+
+        <div class="transaction-total">
+            <span>Total Pembayaran</span>
+            <strong>${rupiah(rental.total_price)}</strong>
+        </div>
+    `;
+
+    $('#transactionDialog').showModal();
+}
+
+$('#myRentals').addEventListener('click', async (e) => {
+    if (e.target.closest('#resetRentalFiltersBtn')) {
+        if ($('#rentalSearchInput')) $('#rentalSearchInput').value = '';
+        setRentalFilter('all');
+        return;
+    }
+
+    const cancelBtn = e.target.closest('[data-cancel]');
+    if (cancelBtn) {
+        const id = cancelBtn.dataset.cancel;
+        if (!confirm('Batalkan sewa ini? Pembayaran akan ditandai untuk dikembalikan.')) return;
+        try {
+            const { message } = await api(`/api/rentals/${id}/cancel`, { method: 'POST' });
+            toast(message);
+            refreshAll();
+            loadUserNotifications();
+            if (currentView === 'account') {
+                loadAccountOverview();
+                if (currentAccountTab === 'payments') loadAccountPayments();
+            }
+        } catch (err) {
+            toast(err.message);
+        }
+        return;
+    }
+
+    const detailBtn = e.target.closest('[data-detail]');
+    if (detailBtn) {
+        openTransactionDetail(detailBtn.dataset.detail);
+    }
+});
+
+$('#closeTransactionDialog').onclick = () => {
+    $('#transactionDialog').close();
+};
+
+
+// ===== CETAK INVOICE TRANSAKSI =====
+
+$('#transactionDetails').addEventListener('click', (e) => {
+    const button = e.target.closest('[data-print]');
+    if (!button) return;
+
+    const id = Number(button.dataset.print);
+    const rental = currentRentals.find(r => Number(r.id) === id);
+
+    if (!rental) return;
+
+    const invoiceWindow = window.open('', '_blank', 'width=900,height=750');
+
+    if (!invoiceWindow) {
+        alert('Popup diblokir browser. Izinkan popup untuk ZexaPlay.');
+        return;
+    }
+
+    const invoiceHTML = `
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+            <meta charset="UTF-8">
+            <title>Invoice ZexaPlay #${esc(rental.id)}</title>
+
+            <style>
+                * {
+                    box-sizing: border-box;
+                }
+
+                body {
+                    margin: 0;
+                    padding: 40px;
+                    font-family: Arial, sans-serif;
+                    color: #202033;
+                    background: #f4f4f8;
+                }
+
+                .invoice {
+                    max-width: 750px;
+                    margin: auto;
+                    padding: 45px;
+                    background: white;
+                    border-radius: 12px;
+                }
+
+                .header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    padding-bottom: 25px;
+                    border-bottom: 3px solid #7950d8;
+                }
+
+                .brand {
+                    color: #7950d8;
+                    font-size: 28px;
+                    font-weight: 800;
+                }
+
+                .subtitle {
+                    margin-top: 6px;
+                    color: #777;
+                    font-size: 12px;
+                }
+
+                .invoice-title {
+                    text-align: right;
+                }
+
+                .invoice-title h2 {
+                    margin: 0;
+                    font-size: 22px;
+                }
+
+                .invoice-title p {
+                    color: #777;
+                    font-size: 13px;
+                }
+
+                .section {
+                    margin-top: 30px;
+                }
+
+                .section h3 {
+                    font-size: 14px;
+                    color: #7950d8;
+                    margin-bottom: 15px;
+                }
+
+                .detail {
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 20px;
+                    padding: 13px 0;
+                    border-bottom: 1px solid #eee;
+                    font-size: 14px;
+                }
+
+                .detail span {
+                    color: #777;
+                }
+
+                .detail strong {
+                    text-align: right;
+                }
+
+                .total {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-top: 25px;
+                    padding: 20px;
+                    background: #f1ecff;
+                    border-radius: 9px;
+                    color: #7950d8;
+                    font-size: 18px;
+                    font-weight: bold;
+                }
+
+                .footer {
+                    margin-top: 40px;
+                    padding-top: 20px;
+                    border-top: 1px solid #eee;
+                    text-align: center;
+                    color: #888;
+                    font-size: 12px;
+                    line-height: 1.7;
+                }
+
+                .print-button {
+                    display: block;
+                    margin: 25px auto 0;
+                    padding: 12px 25px;
+                    border: none;
+                    border-radius: 8px;
+                    background: #7950d8;
+                    color: white;
+                    font-weight: bold;
+                    cursor: pointer;
+                }
+
+                @media print {
+                    body {
+                        padding: 0;
+                        background: white;
+                    }
+
+                    .invoice {
+                        max-width: none;
+                        padding: 20px;
+                    }
+
+                    .print-button {
+                        display: none;
+                    }
+                }
+            </style>
+        </head>
+
+        <body>
+            <div class="invoice">
+                <div class="header">
+                    <div>
+                        <div class="brand">ZexaPlay</div>
+                        <div class="subtitle">Gaming Rental Platform</div>
+                    </div>
+
+                    <div class="invoice-title">
+                        <h2>INVOICE</h2>
+                        <p>Transaksi #${esc(rental.id)}</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>INFORMASI PENYEWAAN</h3>
+
+                    <div class="detail">
+                        <span>ID Transaksi</span>
+                        <strong>#${esc(rental.id)}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Nama Game</span>
+                        <strong>${esc(rental.title)}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Waktu Mulai</span>
+                        <strong>${esc(rental.start_time)}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Waktu Selesai</span>
+                        <strong>${esc(rental.end_time)}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Durasi</span>
+                        <strong>${esc(rental.duration)} jam</strong>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>INFORMASI PEMBAYARAN</h3>
+
+                    <div class="detail">
+                        <span>Metode Pembayaran</span>
+                        <strong>${esc((rental.payment_method || '-').toUpperCase())}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Status Pembayaran</span>
+                        <strong>${esc((rental.payment_status || '-').toUpperCase())}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Status Penyewaan</span>
+                        <strong>${esc(STATUS[rental.status] || rental.status)}</strong>
+                    </div>
+                </div>
+
+                <div class="total">
+                    <span>Total Pembayaran</span>
+                    <span>${rupiah(rental.total_price)}</span>
+                </div>
+
+                <div class="footer">
+                    Terima kasih telah menggunakan ZexaPlay.<br>
+                    Simpan invoice ini sebagai bukti transaksi Anda.
+                </div>
+
+                <button class="print-button" onclick="window.print()">
+                    Cetak / Simpan PDF
+                </button>
+            </div>
+        </body>
+        </html>
+    `;
+
+    invoiceWindow.document.open();
+    invoiceWindow.document.write(invoiceHTML);
+    invoiceWindow.document.close();
+});
+
+
+async function refreshAll() {
+  try {
+    allGames = await api('/api/games');
+    renderPromoTickerAndShowcase(allGames);
+    populateGenreFilter(allGames);
+    applyGameFilters();
+    if (session) {
+      renderRentals(await api('/api/rentals/mine'));
+    }
+    updateCustomerStats();
+  } catch (err) {
+    toast(err.message);
+  }
+}
+
+// ==============================
+// USER NOTIFICATION & ACCOUNT DATA
+// ==============================
+
+function buildNotificationItemsMarkup(items) {
+    if (!items.length) {
+        return `
+            <div class="notification-empty">
+                <i class="fa-regular fa-bell-slash"></i>
+                <p>Belum ada notifikasi</p>
+            </div>
+        `;
+    }
+
+    return items.map((item) => {
+        let icon = 'fa-bell';
+        if (item.type === 'rental') icon = 'fa-gamepad';
+        if (item.type === 'payment') icon = 'fa-wallet';
+        if (item.type === 'cancel') icon = 'fa-circle-xmark';
+        if (item.type === 'finished') icon = 'fa-circle-check';
+        if (item.type === 'warning_10') icon = 'fa-clock';
+        if (item.type === 'warning_5') icon = 'fa-hourglass-half';
+
+        const date = parseSqlDate(item.created_at);
+
+        return `
+            <div class="notification-item ${Number(item.is_read) === 0 ? 'unread' : ''}"
+                 data-type="${esc(item.type)}"
+                 data-notification-id="${Number(item.id)}"
+                 data-rental-id="${item.rental_id || ''}">
+                <div class="notification-icon">
+                    <i class="fa-solid ${icon}"></i>
+                </div>
+                <div class="notification-content">
+                    <h4>${esc(item.title)}</h4>
+                    <p>${esc(item.message)}</p>
+                    <small>${date ? date.toLocaleString('id-ID') : ''}</small>
+                </div>
+                ${Number(item.is_read) === 0 ? '<span class="notification-dot"></span>' : ''}
+            </div>
+        `;
+    }).join('');
+}
+
+function renderAccountNotifications() {
+    const container = $('#accountNotificationList');
+    const countText = $('#accountNotifCountText');
+    if (!container) return;
+
+    const unreadCount = cachedNotifications.filter((n) => Number(n.is_read) === 0).length;
+    if (countText) {
+        countText.textContent = unreadCount > 0
+            ? `${unreadCount} notifikasi belum dibaca dari total ${cachedNotifications.length} notifikasi.`
+            : cachedNotifications.length
+                ? `Semua ${cachedNotifications.length} notifikasi telah dibaca.`
+                : 'Belum ada notifikasi pada akunmu.';
+    }
+
+    const filtered = accountNotifFilter === 'unread'
+        ? cachedNotifications.filter((n) => Number(n.is_read) === 0)
+        : cachedNotifications;
+
+    if (!filtered.length) {
+        container.innerHTML = `
+            <div class="notification-empty">
+                <i class="fa-regular fa-bell-slash"></i>
+                <p>${accountNotifFilter === 'unread' ? 'Tidak ada notifikasi belum dibaca.' : 'Belum ada notifikasi.'}</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = buildNotificationItemsMarkup(filtered);
+}
+
+async function loadUserNotifications() {
+    if (!session?.token) return;
+
+    try {
+        const notifications = await api('/api/notifications');
+        cachedNotifications = Array.isArray(notifications) ? notifications : [];
+
+        const unread = cachedNotifications.filter((item) => Number(item.is_read) === 0);
+        updateNotificationBadges(unread.length);
+
+        const count = $('#notificationCount');
+        if (count) {
+            count.textContent = unread.length > 0
+                ? `${unread.length} notifikasi belum dibaca`
+                : 'Tidak ada notifikasi baru';
+        }
+
+        const list = $('#userNotificationList');
+        if (list) {
+            list.innerHTML = buildNotificationItemsMarkup(cachedNotifications);
+        }
+
+        renderAccountNotifications();
+    } catch (error) {
+        console.error('Notifikasi:', error);
+    }
+}
+
+async function handleNotificationItemClick(item) {
+    if (!item || !session?.token) return;
+
+    const id = item.dataset.notificationId;
+    const rentalId = item.dataset.rentalId;
+
+    try {
+        if (item.classList.contains('unread')) {
+            await api(`/api/notifications/${id}/read`, { method: 'PATCH' });
+        }
+
+        await loadUserNotifications();
+
+        if (rentalId) {
+            closeAllDropdowns();
+            await openTransactionDetail(rentalId);
+        }
+    } catch (error) {
+        toast(error.message || 'Gagal memperbarui notifikasi.');
+    }
+}
+
+async function markAllNotificationsAsRead() {
+    if (!session?.token) return;
+    try {
+        await api('/api/notifications/read-all', { method: 'PATCH' });
+        await loadUserNotifications();
+        toast('Semua notifikasi ditandai sudah dibaca.');
+    } catch (error) {
+        toast(error.message || 'Gagal memperbarui notifikasi.');
+    }
+}
+
+async function loadAccountOverview() {
+    if (!session?.token) return;
+    try {
+        const data = await api('/api/account/me');
+        accountData = data;
+
+        // Sync email & created_at back into local session
+        session.user = {
+            ...session.user,
+            id: data.user.id,
+            name: data.user.name,
+            email: data.user.email,
+            role: data.user.role,
+            created_at: data.user.created_at
+        };
+        localStorage.setItem('session', JSON.stringify(session));
+
+        syncUserIdentityUI();
+
+        if ($('#profileName') && document.activeElement !== $('#profileName')) {
+            $('#profileName').value = data.user.name || '';
+        }
+        if ($('#profileEmail') && document.activeElement !== $('#profileEmail')) {
+            $('#profileEmail').value = data.user.email || '';
+        }
+
+        const st = data.stats || {};
+        if ($('#accStatTotalRentals')) $('#accStatTotalRentals').textContent = st.totalRentals ?? 0;
+        if ($('#accStatActiveRentals')) $('#accStatActiveRentals').textContent = st.activeRentals ?? 0;
+        if ($('#accStatTotalHours')) $('#accStatTotalHours').textContent = `${st.totalHours ?? 0} jam`;
+        if ($('#accStatTotalSpent')) $('#accStatTotalSpent').textContent = rupiah(st.totalSpent ?? 0);
+
+        if ($('#payStatSpent')) $('#payStatSpent').textContent = rupiah(st.totalSpent ?? 0);
+        if ($('#payStatRefunded')) $('#payStatRefunded').textContent = rupiah(st.totalRefunded ?? 0);
+        if ($('#payStatCount')) $('#payStatCount').textContent = st.paymentCount ?? 0;
+        if ($('#payStatFavorite')) {
+            const fav = st.favoriteMethod ? (PAYMENT_META[st.favoriteMethod]?.label || st.favoriteMethod.toUpperCase()) : '-';
+            $('#payStatFavorite').textContent = fav;
+        }
+
+        updateNotificationBadges(st.unreadNotifications ?? 0);
+    } catch (err) {
+        toast(err.message || 'Gagal memuat data akun.');
+    }
+}
+
+async function loadAccountPayments() {
+    if (!session?.token) return;
+    const tbody = $('#accountPaymentsBody');
+    if (tbody) {
+        tbody.innerHTML = `<tr><td colspan="7" class="table-empty-cell muted">Memuat riwayat pembayaran...</td></tr>`;
+    }
+    try {
+        const rows = await api('/api/account/payments');
+        accountPayments = Array.isArray(rows) ? rows : [];
+        applyPaymentHistoryFilters();
+    } catch (err) {
+        if (tbody) {
+            tbody.innerHTML = `<tr><td colspan="7" class="table-empty-cell muted">${esc(err.message)}</td></tr>`;
+        }
+    }
+}
+
+function applyPaymentHistoryFilters() {
+    const tbody = $('#accountPaymentsBody');
+    if (!tbody) return;
+
+    const keyword = ($('#paymentHistorySearch')?.value || '').toLowerCase().trim();
+    const filtered = accountPayments.filter((p) => {
+        const matchStatus = paymentHistoryFilter === 'all' || String(p.status).toLowerCase() === paymentHistoryFilter;
+        const matchKeyword = !keyword ||
+            String(p.game_title || '').toLowerCase().includes(keyword) ||
+            String(p.id || '').includes(keyword.replace('#', '')) ||
+            String(p.rental_id || '').includes(keyword.replace('#', '')) ||
+            String(p.method || '').toLowerCase().includes(keyword);
+        return matchStatus && matchKeyword;
+    });
+
+    if (!filtered.length) {
+        tbody.innerHTML = `
+            <tr class="empty-row">
+                <td colspan="7" class="table-empty-cell">
+                    <div class="table-empty-box">
+                        <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                        <strong>Tidak ada riwayat pembayaran</strong>
+                        <p>${accountPayments.length ? 'Ubah filter status atau kata kunci pencarian.' : 'Pembayaran akan muncul otomatis setelah kamu menyewa game.'}</p>
+                    </div>
+                </td>
+            </tr>`;
+        return;
+    }
+
+    tbody.innerHTML = filtered.map((p) => {
+        const payStatus = String(p.status || 'paid').toLowerCase();
+        const label = payStatus === 'refunded' ? 'Refunded' : 'Paid';
+        return `
+            <tr>
+                <td data-label="ID Bayar">
+                    <button type="button" class="transaction-detail-btn" data-detail="${p.rental_id}">
+                        #${esc(p.id)}
+                    </button>
+                </td>
+                <td data-label="Game">
+                    <div class="table-game-cell">
+                        ${buildCoverMarkup(p.cover_image, p.game_title, 'table-game-thumb')}
+                        <span class="table-game-title">${esc(p.game_title)}</span>
+                    </div>
+                </td>
+                <td data-label="Metode">${renderMethodBadge(p.method)}</td>
+                <td data-label="Jumlah" class="col-right">
+                    <span class="price-cell">${rupiah(p.amount)}</span>
+                </td>
+                <td data-label="Status" class="col-center">
+                    <span class="status-badge-pill ${esc(payStatus)}">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        ${label}
+                    </span>
+                </td>
+                <td data-label="Tanggal">${esc(formatDateTimeID(p.paid_at))}</td>
+                <td data-label="Aksi" class="col-right">
+                    <button type="button" class="btn-table-detail" data-detail="${p.rental_id}">
+                        <i class="fa-solid fa-file-invoice" aria-hidden="true"></i>
+                        <span>Invoice</span>
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+// Header Dropdown Toggles
+const notificationBtn = $('#notificationBtn');
+const notificationDropdown = $('#notificationDropdown');
+const accountMenuBtn = $('#accountMenuBtn');
+const accountDropdown = $('#accountDropdown');
+
+notificationBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = notificationDropdown.hidden;
+    closeAllDropdowns();
+    notificationDropdown.hidden = !willOpen;
+    if (willOpen) loadUserNotifications();
+});
+
+accountMenuBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = accountDropdown.hidden;
+    closeAllDropdowns();
+    accountDropdown.hidden = !willOpen;
+    accountMenuBtn.setAttribute('aria-expanded', String(willOpen));
+});
+
+document.addEventListener('click', (event) => {
+    const notifWrap = $('.notification-wrapper');
+    const accWrap = $('#accountMenuWrapper');
+    if (notifWrap && !notifWrap.contains(event.target) && notificationDropdown) {
+        notificationDropdown.hidden = true;
+    }
+    if (accWrap && !accWrap.contains(event.target) && accountDropdown) {
+        accountDropdown.hidden = true;
+        accountMenuBtn?.setAttribute('aria-expanded', 'false');
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeAllDropdowns();
+});
+
+$('#userNotificationList')?.addEventListener('click', (event) => {
+    handleNotificationItemClick(event.target.closest('.notification-item'));
+});
+
+$('#accountNotificationList')?.addEventListener('click', (event) => {
+    handleNotificationItemClick(event.target.closest('.notification-item'));
+});
+
+$('#markAllNotificationsRead')?.addEventListener('click', markAllNotificationsAsRead);
+$('#accountMarkAllRead')?.addEventListener('click', markAllNotificationsAsRead);
+
+// Global Shortcut Navigation Delegation
+document.addEventListener('click', (event) => {
+    const navBtn = event.target.closest('[data-nav]');
+    if (navBtn && session) {
+        event.preventDefault();
+        navigateTo(navBtn.dataset.nav);
+        return;
+    }
+
+    const accTabBtn = event.target.closest('[data-account-tab]');
+    if (accTabBtn && session) {
+        event.preventDefault();
+        navigateTo('account', { tab: accTabBtn.dataset.accountTab });
+        return;
+    }
+
+    const statBtn = event.target.closest('[data-stat-action]');
+    if (statBtn && session) {
+        const action = statBtn.dataset.statAction;
+        if (action === 'all-games') {
+            navigateTo('catalog', { resetPromo: true });
+        } else if (action === 'free-slots') {
+            navigateTo('catalog');
+        } else if (action === 'promo') {
+            promoOnlyFilter = true;
+            $('#promoFilterBtn')?.setAttribute('aria-pressed', 'true');
+            applyGameFilters();
+            navigateTo('catalog');
+        } else if (action === 'active-rentals') {
+            navigateTo('rentals', { rentalFilter: 'active' });
+        }
+    }
+});
+
+$('#brandLink')?.addEventListener('click', (e) => {
+    if (session) {
+        e.preventDefault();
+        navigateTo('catalog', { scroll: 'top' });
+    }
+});
+
+window.addEventListener('hashchange', restoreViewFromHash);
+
+// Sewa Saya Filter & Search
+$('#rentalStatusTabs')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-rental-filter]');
+    if (btn) setRentalFilter(btn.dataset.rentalFilter);
+});
+
+$('#rentalSearchInput')?.addEventListener('input', applyRentalFilters);
+
+$('#refreshRentalsBtn')?.addEventListener('click', async () => {
+    const btn = $('#refreshRentalsBtn');
+    const icon = btn?.querySelector('i');
+    if (icon) icon.classList.add('fa-spin');
+    await refreshAll();
+    setTimeout(() => icon?.classList.remove('fa-spin'), 300);
+});
+
+// Akun Pribadi Tabs & Controls
+document.querySelectorAll('.account-nav-item[data-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => setAccountTab(btn.dataset.tab));
+});
+
+$('#accountLogoutBtn')?.addEventListener('click', logout);
+$('#dropdownLogoutBtn')?.addEventListener('click', logout);
+
+$('#paymentHistoryTabs')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-payment-filter]');
+    if (!btn) return;
+    paymentHistoryFilter = btn.dataset.paymentFilter;
+    document.querySelectorAll('#paymentHistoryTabs [data-payment-filter]').forEach((chip) => {
+        const active = chip.dataset.paymentFilter === paymentHistoryFilter;
+        chip.classList.toggle('active', active);
+        chip.setAttribute('aria-selected', String(active));
+    });
+    applyPaymentHistoryFilters();
+});
+
+$('#paymentHistorySearch')?.addEventListener('input', applyPaymentHistoryFilters);
+
+$('#accountPaymentsBody')?.addEventListener('click', (e) => {
+    const detailBtn = e.target.closest('[data-detail]');
+    if (detailBtn) openTransactionDetail(detailBtn.dataset.detail);
+});
+
+$('#accountNotifTabs')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-notif-filter]');
+    if (!btn) return;
+    accountNotifFilter = btn.dataset.notifFilter;
+    document.querySelectorAll('#accountNotifTabs [data-notif-filter]').forEach((chip) => {
+        const active = chip.dataset.notifFilter === accountNotifFilter;
+        chip.classList.toggle('active', active);
+        chip.setAttribute('aria-selected', String(active));
+    });
+    renderAccountNotifications();
+});
+
+// Profile Update Form
+$('#profileForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('#profileSubmitBtn');
+    const feedback = $('#profileFeedback');
+    const originalHTML = btn.innerHTML;
+
+    const name = ($('#profileName')?.value || '').trim();
+    const email = ($('#profileEmail')?.value || '').trim();
+
+    feedback.hidden = true;
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...`;
+
+    try {
+        const res = await api('/api/account/profile', {
+            method: 'PATCH',
+            body: { name, email }
+        });
+
+        session = { token: res.token, user: res.user };
+        localStorage.setItem('session', JSON.stringify(session));
+        if (accountData) accountData.user = res.user;
+        syncUserIdentityUI();
+
+        showFeedback(feedback, res.message || 'Profil berhasil diperbarui.', 'success');
+        toast('Profil berhasil diperbarui.');
+    } catch (err) {
+        showFeedback(feedback, err.message, 'error');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+    }
+});
+
+// Password Update Form
+$('#passwordForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('#passwordSubmitBtn');
+    const feedback = $('#passwordFeedback');
+    const originalHTML = btn.innerHTML;
+
+    const current_password = $('#currentPassword')?.value || '';
+    const new_password = $('#newPassword')?.value || '';
+    const confirm_password = $('#confirmPassword')?.value || '';
+
+    feedback.hidden = true;
+
+    if (new_password.length < 6) {
+        showFeedback(feedback, 'Password baru minimal 6 karakter.', 'error');
+        return;
+    }
+
+    if (new_password !== confirm_password) {
+        showFeedback(feedback, 'Konfirmasi password baru tidak cocok.', 'error');
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Memperbarui...`;
+
+    try {
+        const res = await api('/api/account/password', {
+            method: 'PATCH',
+            body: { current_password, new_password, confirm_password }
+        });
+
+        $('#passwordForm').reset();
+        showFeedback(feedback, res.message || 'Password berhasil diperbarui.', 'success');
+        toast('Password berhasil diperbarui.');
+    } catch (err) {
+        showFeedback(feedback, err.message, 'error');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+    }
+});
+
+// Password toggles in Akun Pribadi
+document.querySelectorAll('[data-toggle-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.toggleTarget);
+        const icon = btn.querySelector('i');
+        if (!input || !icon) return;
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        icon.className = isHidden ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+    });
+});
+
+
+function showApp() {
+    const user = session?.user;
+
+    $('#authSection').hidden = Boolean(user);
+    $('#headerNav').hidden = !user;
+    $('#accountMenuWrapper').hidden = !user;
+    $('#mobileShortcutNav').hidden = !user;
+    $('#notificationWrapper').hidden = !user;
+    $('#logoutBtn').hidden = !user;
+
+    const isAdmin = user?.role === 'admin';
+    $('#adminPanelLink').hidden = !isAdmin;
+    if ($('#dropdownAdminLink')) $('#dropdownAdminLink').hidden = !isAdmin;
+    if ($('#accountAdminLink')) $('#accountAdminLink').hidden = !isAdmin;
+
+    if (!user) {
+        $('#gamesSection').hidden = true;
+        $('#myRentalsSection').hidden = true;
+        $('#accountSection').hidden = true;
+        refreshAll();
+        return;
+    }
+
+    syncUserIdentityUI();
+    restoreViewFromHash();
+    refreshAll();
+    loadUserNotifications();
+    loadAccountOverview();
+
+    if (!window.userNotificationTimer) {
+        window.userNotificationTimer = setInterval(() => {
+            if (localStorage.getItem('session')) {
+                loadUserNotifications();
+            }
+        }, 30000);
+    }
+}
+
+function updateTotal() {
+    if (!currentGame) return;
+
+    const hours = Number($('#rentForm [name=hours]').value) || 0;
+    const hasDiscount = currentGame.discount > 0;
+    const subtotalNormal = currentGame.basePrice * hours;
+    const total = currentGame.price * hours;
+    const totalSavings = Math.max(0, subtotalNormal - total);
+
+    $('#rentTotal').innerHTML = `
+        <div class="rental-price-detail">
+            <div>
+                <span>${hasDiscount ? 'Harga normal per jam' : 'Harga per jam'}</span>
+                <strong>${hasDiscount ? `<s>${rupiah(currentGame.basePrice)}</s>` : rupiah(currentGame.basePrice)}</strong>
+            </div>
+
+            ${hasDiscount ? `
+            <div class="rental-discount-row">
+                <span>Diskon promo</span>
+                <strong class="discount-highlight">-${currentGame.discount}% (${rupiah(currentGame.price)}/jam)</strong>
+            </div>` : ''}
+
+            <div>
+                <span>Durasi sewa</span>
+                <strong>${hours} jam</strong>
+            </div>
+
+            <div class="rental-price-total">
+                <span>Total pembayaran</span>
+                <strong>${rupiah(total)}</strong>
+            </div>
+
+            ${hasDiscount && totalSavings > 0 ? `
+            <div class="rental-savings-note">
+                <i class="fa-solid fa-fire"></i> Kamu hemat <strong>${rupiah(totalSavings)}</strong> untuk transaksi ini!
+            </div>` : ''}
+        </div>
+    `;
+}
+
+// TOGGLE PASSWORD
+$('#togglePassword').onclick = () => {
+    const password = $('#authPassword');
+    const icon = $('#togglePassword i');
+
+    const isHidden = password.type === 'password';
+
+    password.type = isHidden ? 'text' : 'password';
+
+    icon.className = isHidden
+        ? 'fa-solid fa-eye-slash'
+        : 'fa-solid fa-eye';
+};
+$('#tabLogin').onclick = () => setMode('login');
+$('#tabRegister').onclick = () => setMode('register');
+$('#logoutBtn').onclick = logout;
+
+
+$('#authForm').onsubmit = async (e) => {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    const submitBtn = $('#authSubmit');
+    const errorBox = $('#authError');
+
+    const originalText = mode === 'login'
+        ? 'Masuk'
+        : 'Buat akun';
+
+    // Aktifkan loading
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Memproses...
+    `;
+
+    errorBox.hidden = true;
+
+    try {
+        session = await api(
+            mode === 'login'
+                ? '/api/auth/login'
+                : '/api/auth/register',
+            {
+                method: 'POST',
+                body: Object.fromEntries(new FormData(form)),
+            }
+        );
+
+        localStorage.setItem(
+            'session',
+            JSON.stringify(session)
+        );
+
+        if (session.user.role === 'admin') {
+            window.location.href = '/admin.html';
+        } else {
+            window.location.href = '/';
+        }
+
+    } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.hidden = false;
+
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+    }
+};
+
+
+function openRentModal(gameId) {
+  const game = allGames.find((g) => Number(g.id) === Number(gameId));
+  if (!game) return;
+  if (!session) {
+    toast('Masuk terlebih dahulu untuk menyewa ' + game.title + '.');
+    $('#authForm [name="email"]')?.focus();
+    return;
+  }
+  if (Number(game.slots_free) <= 0) {
+    toast('Semua slot untuk ' + game.title + ' sedang penuh.');
+    return;
+  }
+  const p = getPricing(game);
+  currentGame = {
+    id: game.id,
+    title: game.title,
+    basePrice: p.base,
+    discount: p.discount,
+    price: p.finalPrice
+  };
+  $('#rentTitle').textContent = game.title;
+  $('#rentGenre').textContent = game.genre;
+  $('#rentDescription').textContent = game.description || 'Siap dimainkan melalui cloud gaming ZexaPlay.';
+  $('#rentCover').outerHTML = buildCoverMarkup(game.cover_image, game.title, 'rent-cover').replace('<div class="game-cover', '<div id="rentCover" class="game-cover');
+  $('#rentPreview').hidden = false;
+  $('#rentError').hidden = true;
+  rentalHours.value = 1;
+  clampRentalHours();
+  $('#rentDialog').showModal();
+}
+
+$('#gameSearchInput')?.addEventListener('input', applyGameFilters);
+$('#genreFilter')?.addEventListener('change', applyGameFilters);
+$('#promoFilterBtn')?.addEventListener('click', () => {
+  promoOnlyFilter = !promoOnlyFilter;
+  $('#promoFilterBtn').setAttribute('aria-pressed', String(promoOnlyFilter));
+  applyGameFilters();
+});
+
+$('#promoTickerTrack')?.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-promo-rent]');
+  if (btn) openRentModal(btn.dataset.promoRent);
+});
+
+$('#promoCards')?.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-rent]');
+  if (btn) openRentModal(btn.dataset.rent);
+});
+
+$('#games').onclick = (e) => {
+  if (e.target.closest('#resetGameFiltersBtn')) {
+    $('#gameSearchInput').value = '';
+    $('#genreFilter').value = 'all';
+    promoOnlyFilter = false;
+    $('#promoFilterBtn')?.setAttribute('aria-pressed', 'false');
+    applyGameFilters();
+    return;
+  }
+
+  const btn = e.target.closest('[data-rent]');
+  if (btn) openRentModal(btn.dataset.rent);
+};
+
+
+// ===== KONTROL DURASI SEWA =====
+
+const rentalHours = $('#rentalHours');
+
+function clampRentalHours() {
+    let hours = Number(rentalHours.value);
+
+    if (rentalHours.value === '') return;
+
+    if (!Number.isFinite(hours)) hours = 1;
+
+    hours = Math.max(1, Math.min(24, Math.floor(hours)));
+
+    rentalHours.value = hours;
+
+    $('#decreaseHours').disabled = hours <= 1;
+    $('#increaseHours').disabled = hours >= 24;
+
+    updateTotal();
+}
+
+// Input manual
+rentalHours.addEventListener('input', () => {
+    if (rentalHours.value === '') return;
+    clampRentalHours();
+});
+
+// Ketika input dikosongkan
+rentalHours.addEventListener('blur', () => {
+    if (rentalHours.value === '') {
+        rentalHours.value = 1;
+    }
+
+    clampRentalHours();
+});
+
+// Tombol kurang
+$('#decreaseHours').onclick = () => {
+    const hours = Number(rentalHours.value) || 1;
+
+    rentalHours.value = Math.max(1, hours - 1);
+    clampRentalHours();
+};
+
+// Tombol tambah
+$('#increaseHours').onclick = () => {
+    const hours = Number(rentalHours.value) || 1;
+
+    rentalHours.value = Math.min(24, hours + 1);
+    clampRentalHours();
+};
+
+// ===== TOMBOL BATAL =====
+
+$('#rentCancel').onclick = () => $('#rentDialog').close();
+$('#closeRentDialog').onclick = () => $('#rentDialog').close();
+
+// ===== SUBMIT PENYEWAAN =====
+
+$('#rentForm').onsubmit = async (e) => {
+    e.preventDefault();
+    
+
+    const form = e.currentTarget;
+    const submitBtn = form.querySelector('[type="submit"]');
+    const originalText = submitBtn.textContent;
+
+    const hours = Number($('#rentalHours').value);
+
+if (
+    !Number.isInteger(hours) ||
+    hours < 1 ||
+    hours > 24
+) {
+    $('#rentError').textContent =
+        'Durasi penyewaan harus antara 1 sampai 24 jam.';
+
+    $('#rentError').hidden = false;
+    $('#rentalHours').focus();
+    return;
+}
+    // Loading
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Memproses sewa...
+    `;
+
+    $('#rentError').hidden = true;
+
+    try {
+        await api('/api/rentals', {
+            method: 'POST',
+            body: {
+                game_id: currentGame.id,
+                hours: hours,
+                method: form.payment.value
+            },
+        });
+
+        $('#rentDialog').close();
+
+        toast('Sewa dimulai. Selamat bermain!');
+
+        refreshAll();
+        loadUserNotifications();
+        loadAccountOverview();
+        if (currentView === 'account' && currentAccountTab === 'payments') {
+            loadAccountPayments();
+        }
+
+    } catch (err) {
+        $('#rentError').textContent = err.message;
+        $('#rentError').hidden = false;
+
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+    }
+};
+
+
+// Close dialogs cleanly when clicking backdrop
+['#rentDialog', '#transactionDialog'].forEach((sel) => {
+  const dlg = $(sel);
+  dlg?.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+});
+
+setMode('login');
+showApp();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "zexaplay-cloud-rental",
+  "version": "1.0.0",
+  "description": "Sistem sewa game cloud dengan Node.js, Express, dan MySQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "mysql2": "^3.11.0"
+  }
+}
